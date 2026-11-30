@@ -226,7 +226,9 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .librow.in .add { background: var(--neon); color: var(--neon-ink); }
 
 /* ---------- barra de baixo ---------- */
-.tabbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; height: 92px; padding: 8px 0 26px; display: flex; justify-content: center; align-items: center; gap: 46px;
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; height: 92px; padding: 8px 0 26px; display: flex; justify-content: center; align-items: center; gap: 46px; }
+/* o vidro fica numa camada atrás: no iPhone, backdrop-filter no próprio menu corta o que sai dele (a bolinha do timer) */
+.tabbar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: rgba(10,13,11,.72); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border-top: 1px solid var(--line); }
 .tab { display: grid; justify-items: center; gap: 3px; width: 56px; font-size: 10.5px; font-weight: 500; color: var(--muted); transition: transform .42s var(--spring); }
 .tab:active { transform: scale(.88); transition-duration: .07s; }
