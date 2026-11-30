@@ -1,2 +1,3 @@
-# mygym
-MyGym: app de treino (PWA) para iPhone
+# MyGym
+
+App de treino (PWA) para iPhone. Fotos dos exercícios: Free Exercise DB (Unlicense).

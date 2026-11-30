@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>MyGym</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MyGym">
+<meta name="theme-color" content="#050706">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap">
+<style>
+/* Layout: no computador, iPhone 13 (390×844) ao lado de um caderno de notas; no celular, só o app em tela cheia. */
+:root {
+  --bg: #050706;
+  --desk: #0b0e0c;
+  --surface: #111513;
+  --surface-2: #1a201d;
+  --line: rgba(220, 255, 235, .08);
+  --text: #f1f6f3;
+  --muted: #86918b;
+  --neon: #3dff74;
+  --neon-ink: #04140a;
+  --neon-dim: rgba(61, 255, 116, .13);
+  --glass: rgba(8, 11, 9, .62);
+  --danger: #ff6b6b;
+  --top: 62px;            /* espaço da barra de status */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Inter", system-ui, sans-serif;
+  --spring: cubic-bezier(.34, 1.7, .45, 1);
+  --spring-soft: cubic-bezier(.34, 1.5, .45, 1);
+  color-scheme: dark;
+}
+html, body { background: var(--desk); color: var(--text); }
+body {
+  font-family: var(--font-ui);
+  min-height: 100%;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+  display: flex; justify-content: center; align-items: flex-start; gap: 48px; flex-wrap: wrap;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.press { transition: transform .42s var(--spring); }
+.press:active { transform: scale(.9); transition-duration: .07s; }
+
+/* ---------- moldura do iPhone ---------- */
+.phone { position: relative; width: 414px; padding: 12px; border-radius: 60px; background: #1b1d1c;
+  box-shadow: inset 0 0 0 2px #2c2f2d, 0 40px 80px rgba(0,0,0,.55); flex: none; }
+.screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; background: var(--bg); isolation: isolate; }
+.island { position: absolute; top: 11px; left: 50%; translate: -50% 0; width: 122px; height: 35px; border-radius: 20px; background: #000; z-index: 60; }
+.statusbar { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 55; display: flex; justify-content: space-between; align-items: center;
+  padding: 4px 34px 0 46px; font-weight: 600; font-size: 16px; pointer-events: none; }
+.statusbar .sys { display: flex; gap: 6px; align-items: center; }
+
+/* ---------- app ---------- */
+.scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: var(--top) 20px 130px; scrollbar-width: none; overscroll-behavior: contain; }
+.scroll::-webkit-scrollbar { display: none; }
+.eyebrow { font-size: 13px; color: var(--muted); font-weight: 500; }
+h1 { font-family: var(--font-display); font-size: 34px; font-weight: 700; letter-spacing: -.02em; margin: 2px 0 0; }
+h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin: 28px 0 12px; }
+.tabnums { font-variant-numeric: tabular-nums; }
+
+/* cabeçalho fixo em vidro (home, treino, edição) */
+/* top negativo: o Chrome/Safari contam o padding do .scroll no sticky; assim o vidro gruda na borda de cima e cobre a barra de status */
+.glasshead { position: sticky; top: calc(-1 * var(--top)); z-index: 8; margin: calc(-1 * var(--top)) -20px 16px; padding: var(--top) 20px 14px;
+  background: var(--glass); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid transparent; transition: border-color .25s; }
+.scrolled .glasshead { border-bottom-color: var(--line); }
+.headrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.iconbtn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.07); display: grid; place-items: center; color: #dbe4df; }
+.iconrow { display: flex; gap: 8px; }
+
+/* próximo treino */
+.hero { position: relative; border-radius: 28px; padding: 22px; overflow: hidden;
+  background: var(--surface);
+  border: 1px solid rgba(61,255,116,.22); }
+.hero .tag { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 600; color: var(--neon); letter-spacing: .04em; text-transform: uppercase; }
+.hero .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--neon); }
+.hero .letter { position: absolute; right: -22px; top: 6px; font-size: 250px !important; font-family: var(--font-display); font-weight: 800; font-size: 290px; line-height: 1; color: rgba(61,255,116,.075); letter-spacing: -.06em; pointer-events: none; }
+.hero h3 { position: relative; font-family: var(--font-display); font-size: 30px; font-weight: 700; margin: 10px 0 4px; letter-spacing: -.02em; }
+.hero p { position: relative; margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+.chips { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.chip { font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 99px; color: #d5ddd9;
+  background: rgba(255,255,255,.07); backdrop-filter: blur(10px) saturate(160%); -webkit-backdrop-filter: blur(10px) saturate(160%); border: 1px solid rgba(255,255,255,.06); }
+.chip.leg { color: var(--neon); }
+.cta { position: relative; width: 100%; height: 56px; border-radius: 18px; background: var(--neon); color: var(--neon-ink); font-weight: 700; font-size: 17px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .42s var(--spring); }
+.cta:active { transform: scale(.96); transition-duration: .07s; }
+
+/* treinos em três blocos lado a lado */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { position: relative; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 24px; padding: 14px; overflow: hidden; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--line); transition: transform .42s var(--spring); }
+.tile:active { transform: scale(.95); transition-duration: .07s; }
+.tile { aspect-ratio: 1 / 1.15; }
+.tile .tl { font-family: var(--font-display); font-weight: 800; font-size: 52px; line-height: .9; letter-spacing: -.04em; color: #e8eee9; }
+.tile .tmeta { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+.tile .tmeta b { color: var(--text); font-size: 14px; font-weight: 600; }
+.tile.next { border-color: rgba(61,255,116,.5); }
+.tile.next .tl { color: var(--neon); }
+.tile .badge { position: absolute; top: 14px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--neon); }
+
+/* semana */
+.weekhead { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 12px; }
+.weekhead h2 { margin: 0; }
+.weeknav { display: flex; gap: 6px; }
+.weeknav button { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.07); display: grid; place-items: center; color: #dbe4df; transition: transform .42s var(--spring), opacity .2s; }
+.weeknav button:active { transform: scale(.85); transition-duration: .07s; }
+.weeknav button:disabled { opacity: .25; }
+.day .num { font-size: 10px; color: var(--muted); opacity: .7; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; padding: 16px 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.day { display: grid; justify-items: center; gap: 8px; font-size: 11px; color: var(--muted); font-weight: 500; }
+.day .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; font-size: 13px; color: transparent; }
+.day.on .dot { background: var(--neon); color: var(--neon-ink); }
+.day.today { color: var(--text); }
+.day.today .dot { outline: 1.5px solid rgba(255,255,255,.35); outline-offset: 2px; }
+.weeknote { font-size: 13px; color: var(--muted); margin-top: 10px; padding: 0 4px; line-height: 1.45; }
+
+/* ---------- calendário ---------- */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 2px; padding: 14px 10px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.cal .wd { text-align: center; font-size: 11px; font-weight: 500; color: var(--muted); padding-bottom: 6px; }
+.cd { display: grid; justify-items: center; gap: 1px; }
+.cd .c { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 500; color: #d5ddd9; font-variant-numeric: tabular-nums; }
+.cd .lt { height: 12px; font-size: 10px; font-weight: 700; color: var(--neon); line-height: 12px; }
+.cd.on .c { background: var(--neon); color: var(--neon-ink); font-weight: 700; }
+.cd.today .c { outline: 1.5px solid rgba(255,255,255,.4); outline-offset: 1px; }
+.cd.future .c { color: rgba(213,221,217,.35); }
+.calsum { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+.cs { display: grid; gap: 2px; padding: 12px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+.cs b { font-family: var(--font-display); font-size: 22px; color: var(--text); font-variant-numeric: tabular-nums; }
+.cs.big b { color: var(--neon); }
+.callist { display: grid; gap: 8px; }
+.calrow { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+.calrow .lt { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--neon); color: var(--neon-ink); font-weight: 800; }
+.calrow .d { font-size: 13px; color: var(--muted); font-weight: 500; }
+.empty { color: var(--muted); font-size: 14px; }
+
+/* ---------- tela do treino ---------- */
+.back { display: inline-flex; align-items: center; gap: 2px; color: var(--neon); font-size: 17px; height: 36px; margin-left: -6px; }
+.bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 14px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--neon); transition: width .5s var(--spring-soft); }
+
+.exlist { display: grid; gap: 12px; }
+.ex { position: relative; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); padding: 12px; transition: background .35s, border-color .35s; }
+.ex.done { background: linear-gradient(var(--neon-dim), var(--neon-dim)), var(--surface); border-color: rgba(61,255,116,.45); }
+.ex .row { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; }
+.thumb { position: relative; width: 76px; height: 76px; border-radius: 16px; overflow: hidden; background: #222; flex: none; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .info { position: absolute; right: 4px; bottom: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(0,0,0,.6); display: grid; place-items: center; backdrop-filter: blur(6px); }
+.ex .name { font-weight: 600; font-size: 16px; line-height: 1.25; text-wrap: balance; }
+.ex .meta { display: flex; gap: 8px; align-items: center; margin-top: 4px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.ex .muscle { color: var(--neon); font-weight: 500; }
+.knee { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 99px; background: rgba(255,255,255,.07); color: #cfd8d3; }
+.ex.done .name { color: var(--neon); }
+.ex .ctrl { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 12px; }
+.weight { display: flex; align-items: center; height: 44px; border-radius: 14px; background: var(--surface-2); padding: 0 4px; justify-content: space-between; }
+.weight button { width: 36px; height: 36px; border-radius: 10px; font-size: 22px; font-weight: 500; color: #cfd8d3; display: grid; place-items: center; transition: transform .42s var(--spring); }
+.weight button:active { transform: scale(.85); transition-duration: .07s; background: rgba(255,255,255,.06); }
+.weight .val { text-align: center; line-height: 1.05; }
+.weight .val b { font-size: 17px; font-weight: 700; }
+.weight .val small { display: block; font-size: 10.5px; color: var(--muted); }
+.pips { display: flex; gap: 6px; justify-content: flex-end; }
+.pip { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.18); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); transition: transform .5s var(--spring); }
+.pip.on { background: rgba(61,255,116,.2); border-color: var(--neon); color: var(--neon); }
+.setline { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 10px; }
+.setline .lbl { font-size: 12px; color: var(--muted); }
+
+/* botão de segurar */
+.hold { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .42s var(--spring); }
+.hold svg.ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+.hold .track { stroke: rgba(255,255,255,.12); }
+.hold .fill { stroke: var(--neon); stroke-linecap: round; }
+.hold .core { width: 50px; height: 50px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; color: #dfe7e2; transition: background .3s, color .3s; }
+.hold.pressing { transform: scale(.92); transition-duration: .15s; }
+.hold.pressing .core { color: var(--neon); }
+.ex.done .hold .core { background: var(--neon); color: var(--neon-ink); }
+.ex.done .hold .track { stroke: transparent; }
+.ex.done .hold .fill { stroke: var(--neon-ink); }
+.holdhint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; }
+.ctrl-right { display: grid; justify-items: center; }
+
+.finish { margin-top: 16px; padding: 20px; border-radius: 24px; text-align: center; background: var(--surface); border: 1px dashed rgba(61,255,116,.4); }
+.finish h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 4px; }
+.finish p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+/* ---------- edição ---------- */
+.edlist { display: grid; gap: 8px; }
+.edrow { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.edrow .thumb { width: 52px; height: 52px; border-radius: 12px; }
+.edrow .name { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.edrow .m { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.edrow .m b { color: var(--neon); font-weight: 500; }
+.edbtns { display: flex; gap: 4px; }
+.edbtns button { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.06); display: grid; place-items: center; color: #cfd8d3; }
+.edbtns button:disabled { opacity: .25; }
+.edbtns .rm { color: var(--danger); background: rgba(255,107,107,.1); }
+.addbtn { width: 100%; height: 54px; margin-top: 12px; border-radius: 18px; border: 1.5px dashed rgba(61,255,116,.45); color: var(--neon); font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.edtip { margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; color: #cfd8d3; line-height: 1.45; }
+.edtip b { color: var(--neon); }
+.textlink { display: block; margin: 18px auto 0; color: var(--muted); font-size: 14px; padding: 8px; }
+.pill-done { height: 36px; padding: 0 16px; border-radius: 99px; background: var(--neon); color: var(--neon-ink); font-weight: 700; font-size: 15px; }
+
+/* biblioteca */
+.filters { position: sticky; top: -10px; z-index: 2; display: flex; gap: 6px; overflow-x: auto; margin: 0 -20px; padding: 10px 20px 12px; scrollbar-width: none;
+  background: rgba(18,22,20,.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.filters::-webkit-scrollbar { display: none; }
+.filter { flex: none; height: 34px; padding: 0 14px; border-radius: 99px; background: rgba(255,255,255,.07); font-size: 14px; font-weight: 500; color: #cfd8d3; transition: background .25s, color .25s; }
+.filter.on { background: var(--neon); color: var(--neon-ink); }
+.liblist { display: grid; gap: 8px; margin-top: 4px; }
+.librow { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 8px; border-radius: 16px; background: rgba(255,255,255,.035); text-align: left; width: 100%; }
+.librow .thumb { width: 52px; height: 52px; border-radius: 12px; }
+.librow .name { font-weight: 600; font-size: 15px; }
+.librow .m { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.librow .add { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--neon-dim); color: var(--neon); }
+.librow.in .add { background: var(--neon); color: var(--neon-ink); }
+
+/* ---------- barra de baixo ---------- */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 30; height: 92px; padding: 8px 0 26px; display: flex; justify-content: center; align-items: center; gap: 46px;
+  background: rgba(10,13,11,.72); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border-top: 1px solid var(--line); }
+.tab { display: grid; justify-items: center; gap: 3px; width: 56px; font-size: 10.5px; font-weight: 500; color: var(--muted); transition: transform .42s var(--spring); }
+.tab:active { transform: scale(.88); transition-duration: .07s; }
+.tab.on { color: var(--neon); }
+.timerbtn { position: relative; width: 70px; height: 70px; margin-top: -30px; border-radius: 50%; background: var(--neon); color: var(--neon-ink); display: grid; place-items: center;
+  box-shadow: 0 0 0 6px var(--bg); transition: transform .42s var(--spring); }
+.timerbtn:active { transform: scale(.88); transition-duration: .07s; }
+.timerbtn .n { font-family: var(--font-display); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+.timerbtn svg.mini { position: absolute; inset: -6px; transform: rotate(-90deg); pointer-events: none; }
+
+/* ---------- timer ---------- */
+.overlay { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(3,5,4,.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.overlay[hidden] { display: none !important; }
+.tbox { display: grid; justify-items: center; gap: 28px; }
+.tlabel { font-size: 15px; color: var(--muted); font-weight: 500; letter-spacing: .02em; }
+.bigring { position: relative; width: 290px; height: 290px; }
+.bigring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.bigring .track { stroke: rgba(255,255,255,.08); }
+.bigring .fill { stroke: var(--neon); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.bigring .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 104px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.overlay.end .num { color: var(--neon); }
+.tctl { display: flex; gap: 14px; }
+.round { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.08); font-weight: 600; font-size: 16px; transition: transform .42s var(--spring); }
+.round:active { transform: scale(.88); transition-duration: .07s; }
+.round.main { background: var(--neon); color: var(--neon-ink); width: 88px; height: 88px; margin-top: -8px; font-size: 15px; font-weight: 700; }
+.link { color: var(--muted); font-size: 15px; padding: 8px; }
+
+/* ---------- folhas e confirmação ---------- */
+.sheetwrap { position: absolute; inset: 0; z-index: 40; background: rgba(0,0,0,.5); opacity: 0; transition: opacity .25s; }
+.sheetwrap.open { opacity: 1; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; border-radius: 30px 30px 0 0; background: #121614; border-top: 1px solid var(--line); padding: 10px 20px 40px;
+  transform: translateY(100%); transition: transform .56s var(--spring-soft); scrollbar-width: none; }
+.sheetwrap.open .sheet { transform: none; }
+.grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); margin: 0 auto 14px; }
+.photo { position: relative; aspect-ratio: 3 / 2; max-width: 100%; border-radius: 20px; overflow: hidden; background: #222; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+.photo .step { position: absolute; left: 10px; bottom: 10px; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 99px; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+.sheet h3 { font-family: var(--font-display); font-size: 24px; margin: 16px 0 2px; letter-spacing: -.01em; }
+.sheet .sub { color: var(--muted); font-size: 14px; }
+.steps { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 15px; line-height: 1.4; counter-increment: s; }
+.steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--neon-dim); color: var(--neon); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.tipbox { margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--surface-2); font-size: 14px; line-height: 1.45; color: #cfd8d3; }
+.tipbox b { color: var(--neon); }
+.credit { margin-top: 12px; font-size: 11px; color: var(--muted); }
+
+.dialogwrap { position: absolute; inset: 0; z-index: 65; display: grid; place-items: center; padding: 30px; background: rgba(0,0,0,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.dialog { width: 100%; max-width: 300px; border-radius: 26px; background: #1a1f1c; border: 1px solid var(--line); padding: 24px 20px 18px; text-align: center; }
+.dialog h3 { font-family: var(--font-display); font-size: 20px; margin: 0 0 6px; }
+.dialog p { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.dialog .btns { display: grid; gap: 8px; }
+.dialog .btns button { height: 48px; border-radius: 14px; font-weight: 600; font-size: 16px; transition: transform .42s var(--spring); }
+.dialog .btns button:active { transform: scale(.96); transition-duration: .07s; }
+.dialog .ok { background: var(--danger); color: #1a0505; }
+.dialog .cancel { background: rgba(255,255,255,.07); }
+
+.setrow { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); gap: 12px; }
+.setrow .k { font-size: 16px; font-weight: 500; }
+.setrow .d { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.stepper { display: flex; align-items: center; gap: 4px; background: var(--surface-2); border-radius: 14px; padding: 4px; }
+.stepper button { width: 38px; height: 36px; border-radius: 10px; font-size: 22px; }
+.stepper b { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.danger { margin-top: 24px; width: 100%; height: 48px; border-radius: 14px; background: rgba(255,93,93,.1); color: #ff7a7a; font-weight: 600; }
+
+.toast { position: absolute; left: 50%; top: 60px; translate: -50% 0; z-index: 70; padding: 10px 16px; border-radius: 99px; background: var(--neon); color: var(--neon-ink); font-weight: 700; font-size: 14px; white-space: nowrap; }
+
+/* ---------- notas ao lado (só no computador) ---------- */
+.notes { width: min(460px, 100%); color: #c8d1cc; font-size: 15px; line-height: 1.55; padding-top: 12px; min-width: 0; }
+.notes .kicker { color: var(--neon); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.notes h2 { color: var(--text); font-size: 30px; margin: 6px 0 10px; text-wrap: balance; }
+.notes h4 { color: var(--text); font-size: 16px; margin: 26px 0 6px; font-family: var(--font-display); }
+.notes p { margin: 0 0 10px; }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.notes table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+.notes th, .notes td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.notes th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.notes td:first-child { color: var(--neon); font-weight: 700; width: 28px; }
+.notes .small { font-size: 13px; color: var(--muted); }
+.notes a { color: var(--neon); }
+.notes .names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.notes .names span { padding: 6px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 14px; }
+.notes .names span.pick { border-color: var(--neon); color: var(--neon); }
+.icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 12px; margin: 14px 0 6px; }
+.icons figure { margin: 0; display: grid; justify-items: center; gap: 8px; }
+.icons figcaption { font-size: 12.5px; color: var(--muted); text-align: center; }
+.appicon { width: 92px; height: 92px; border-radius: 22.5%; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.06); }
+.appicon svg { width: 100%; height: 100%; display: block; }
+.dk { background: radial-gradient(90% 90% at 30% 15%, #16241c, #050706 70%); }
+.gr { background: linear-gradient(160deg, #6bff94, #22e05a); }
+.gp { background: linear-gradient(160deg, #23292a, #0c0f0e); }
+.icons.small .appicon { width: 64px; height: 64px; }
+.icons.small { grid-template-columns: repeat(5, 1fr); gap: 12px 8px; }
+.notes .reset { margin-top: 18px; height: 40px; padding: 0 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--text); font-size: 14px; }
+
+/* ---------- celular de verdade: sem moldura, sem notas ---------- */
+@media (max-width: 520px) {
+  :root { --top: calc(env(safe-area-inset-top, 0px) + 16px); }
+  html, body { background: var(--bg); }
+  body { display: block; padding: 0; }
+  .notes, .island, .statusbar { display: none; }
+  .phone { width: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .screen { position: fixed; inset: 0; width: auto; height: auto; border-radius: 0; }
+  .scroll { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .tabbar { height: auto; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
+  .toast { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+
+<div class="phone">
+  <div class="screen" id="screen">
+    <div class="island"></div>
+    <div class="statusbar"><span class="tabnums">9:41</span><span class="sys">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><rect x="25" y="4.5" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg>
+    </span></div>
+
+    <div class="scroll" id="scroll"><div id="view"></div></div>
+
+    <nav class="tabbar" aria-label="Menu">
+      <button class="tab" id="tabCal" aria-label="Calendário">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="12" cy="14.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.5" r=".6" fill="currentColor"/></svg>
+        Calendário
+      </button>
+      <button class="timerbtn" id="timerBtn" aria-label="Iniciar descanso">
+        <svg class="mini" width="82" height="82" viewBox="0 0 82 82"><circle id="miniFill" cx="41" cy="41" r="38" fill="none" stroke="var(--neon)" stroke-width="3" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76"/></svg>
+        <span id="timerBtnInner"></span>
+      </button>
+      <button class="tab" id="tabSettings" aria-label="Ajustes">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        Ajustes
+      </button>
+    </nav>
+
+    <div class="overlay" id="overlay" hidden>
+      <div class="tbox">
+        <div class="tlabel" id="tlabel">Descanso</div>
+        <div class="bigring">
+          <svg width="290" height="290" viewBox="0 0 290 290"><circle class="track" cx="145" cy="145" r="132" fill="none" stroke-width="14"/><circle class="fill" id="bigFill" cx="145" cy="145" r="132" fill="none" stroke-width="14" stroke-dasharray="829.38" stroke-dashoffset="0"/></svg>
+          <div class="num" id="bigNum">60</div>
+        </div>
+        <div class="tctl">
+          <button class="round" id="tMinus">−15</button>
+          <button class="round main" id="tSkip">Pular</button>
+          <button class="round" id="tPlus">+15</button>
+        </div>
+        <button class="link" id="tHide">Esconder (continua contando)</button>
+      </div>
+    </div>
+
+    <div id="sheetHost"></div>
+    <div id="dialogHost"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- mola (curva elástica aprovada) ---------- */
+function springCurve(zeta, n = 50) {
+  const w = 4.6 / zeta, wd = w * Math.sqrt(1 - zeta * zeta), pts = [];
+  for (let i = 0; i <= n; i++) { const t = i / n;
+    pts.push(+(1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + (zeta * w / wd) * Math.sin(wd * t))).toFixed(4)); }
+  pts[n] = 1; return `linear(${pts.join(",")})`;
+}
+const HAS_LINEAR = CSS.supports("transition-timing-function", "linear(0, 1)");
+const SPRING = HAS_LINEAR ? springCurve(.36) : "cubic-bezier(.34,1.7,.45,1)";
+const SPRING_SOFT = HAS_LINEAR ? springCurve(.48) : "cubic-bezier(.34,1.5,.45,1)";
+document.documentElement.style.setProperty("--spring", SPRING);
+document.documentElement.style.setProperty("--spring-soft", SPRING_SOFT);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- biblioteca de exercícios ----------
+   g: grupo (pernas, peito, costas, ombros, bracos, abdomen) · knee: cuidado com o joelho */
+const GROUPS = { pernas: "Pernas", peito: "Peito", costas: "Costas", ombros: "Ombros", bracos: "Braços", abdomen: "Abdômen" };
+const EX = {
+  /* pernas */
+  legpress: { g: "pernas", n: "Leg press", m: "Quadríceps e glúteo", img: "Leg_Press", reps: "10–12", step: 10, unit: "kg", eq: "Máquina",
+    tips: ["Pés na largura dos ombros, no meio da plataforma.", "Desça devagar, em uns 3 segundos.", "Empurre sem travar os joelhos no topo."],
+    knee: "Pare antes do joelho passar de 90°. Joelhos apontando na direção dos pés." },
+  flexora: { g: "pernas", n: "Cadeira flexora", m: "Posterior da coxa", img: "Seated_Leg_Curl", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Ajuste o encosto pra que o joelho fique alinhado com o eixo da máquina.", "Puxe o rolo pra baixo e pra trás, flexionando o joelho.", "Volte devagar, sem deixar o peso bater."],
+    knee: "Trás da coxa forte protege o joelho. Movimento lento, sem tranco no fim." },
+  goblet: { g: "pernas", n: "Agachamento goblet no banco", m: "Quadríceps e glúteo", img: "Goblet_Squat", reps: "10", step: 2, unit: "kg", eq: "1 halter + banco atrás",
+    tips: ["Segure um halter em pé, colado ao peito.", "Agache até encostar de leve num banco atrás de você.", "Suba empurrando o chão com o pé inteiro."],
+    knee: "O banco limita a profundidade e deixa o movimento previsível. Desça em 3 s." },
+  extensora: { g: "pernas", n: "Cadeira extensora", m: "Quadríceps", img: "Leg_Extensions", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Encosto ajustado pro joelho ficar na linha do eixo da máquina.", "Estique as pernas em 2 s e segure 1 s em cima.", "Desça em 3 s."],
+    knee: "Comece bem leve. Se incomodar, faça só a metade de cima do movimento." },
+  stiff: { g: "pernas", n: "Stiff com halteres", m: "Posterior e glúteo", img: "Stiff-Legged_Dumbbell_Deadlift", reps: "10", step: 2, unit: "kg", eq: "Halteres",
+    tips: ["Halteres na frente das coxas, joelhos levemente dobrados.", "Leve o quadril pra trás, descendo os halteres rente às pernas.", "Costas sempre retas. Deve puxar atrás da coxa."],
+    knee: "O joelho fica parado; quem mexe é o quadril. Quase sem carga no joelho." },
+  abdutora: { g: "pernas", n: "Cadeira abdutora", m: "Glúteo médio", img: "Thigh_Abductor", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Sente com as costas apoiadas e as pernas fechadas.", "Abra as pernas empurrando as almofadas pra fora.", "Feche devagar."],
+    knee: "Fortalece a lateral do quadril, que impede o joelho de \"entrar\" ao agachar ou descer escada." },
+  adutora: { g: "pernas", n: "Cadeira adutora", m: "Parte interna da coxa", img: "Thigh_Adductor", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Comece com as pernas abertas numa abertura confortável.", "Feche as pernas apertando as almofadas.", "Abra devagar."],
+    knee: "Sem impacto. Ajuda a estabilizar o joelho junto com a abdutora." },
+  ponte: { g: "pernas", n: "Ponte de glúteo", m: "Glúteo", img: "Butt_Lift_Bridge", reps: "12", step: 0, unit: "kg", eq: "Colchonete", w0: 0,
+    tips: ["Deitado, joelhos dobrados e pés no chão.", "Suba o quadril apertando o glúteo até o corpo ficar reto.", "Segure 1 s em cima e desça devagar."],
+    knee: "Zero carga no joelho. Ótimo pra aquecer antes das pernas." },
+  stepup: { g: "pernas", n: "Subida no banco", m: "Quadríceps e glúteo", img: "Dumbbell_Step_Ups", reps: "8 cada perna", step: 2, unit: "kg", eq: "Banco baixo + halteres",
+    tips: ["Pé inteiro em cima de um banco baixo.", "Suba empurrando com o calcanhar, sem pular com a perna de trás.", "Desça devagar e troque de perna no fim."],
+    knee: "Use um banco baixo (30 cm) e comece sem peso. Joelho alinhado com o pé." },
+  afundo: { g: "pernas", n: "Afundo pra trás", m: "Quadríceps e glúteo", img: "Dumbbell_Rear_Lunge", reps: "8 cada perna", step: 2, unit: "kg", eq: "Halteres",
+    tips: ["Em pé, um halter em cada mão.", "Dê um passo pra trás e desça até o joelho de trás quase tocar o chão.", "Volte empurrando com a perna da frente."],
+    knee: "Passo pra trás é mais gentil com o joelho do que pra frente. Teste sem peso antes." },
+  flexdeitado: { g: "pernas", n: "Mesa flexora", m: "Posterior da coxa", img: "Lying_Leg_Curls", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Deitado de barriga pra baixo, rolo acima do calcanhar.", "Puxe o rolo em direção ao glúteo.", "Desça devagar, sem tirar o quadril do banco."],
+    knee: "Alternativa à cadeira flexora. Movimento lento." },
+  pantempe: { g: "pernas", n: "Panturrilha em pé", m: "Panturrilha", img: "Standing_Calf_Raises", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Ombros embaixo das almofadas, ponta dos pés na plataforma.", "Suba na ponta dos pés o máximo que der.", "Desça até alongar a panturrilha."], knee: "" },
+  pantsent: { g: "pernas", n: "Panturrilha sentado", m: "Panturrilha", img: "Seated_Calf_Raise", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Sentado, almofada em cima dos joelhos.", "Suba os calcanhares o máximo que der.", "Desça devagar."], knee: "" },
+  /* peito */
+  supinoh: { g: "peito", n: "Supino reto com halteres", m: "Peito", img: "Dumbbell_Bench_Press", reps: "8–12", step: 2, unit: "kg", eq: "Halteres + banco reto",
+    tips: ["Deite no banco com um halter em cada mão, na linha do peito.", "Empurre pra cima até quase esticar os braços.", "Desça devagar, cotovelos a uns 45° do corpo."] },
+  supinom: { g: "peito", n: "Supino na máquina", m: "Peito", img: "Leverage_Chest_Press", reps: "10–12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Ajuste o banco pra pegada ficar no meio do peito.", "Empurre até quase esticar os braços.", "Volte devagar até sentir alongar o peito."] },
+  inclinado: { g: "peito", n: "Supino inclinado com halteres", m: "Peito", img: "Incline_Dumbbell_Press", reps: "10", step: 2, unit: "kg", eq: "Halteres + banco inclinado",
+    tips: ["Banco inclinado uns 30°.", "Empurre os halteres em direção ao teto.", "Desça até a altura do peito."] },
+  voador: { g: "peito", n: "Voador (peck deck)", m: "Peito", img: "Butterfly", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Costas apoiadas, braços abertos na altura do peito.", "Feche os braços na frente do corpo.", "Abra devagar até sentir alongar."] },
+  /* costas */
+  puxada: { g: "costas", n: "Puxada frontal", m: "Costas", img: "Wide-Grip_Lat_Pulldown", reps: "10–12", step: 5, unit: "kg", eq: "Polia alta",
+    tips: ["Pegada um pouco mais aberta que os ombros.", "Puxe até o alto do peito, peito estufado.", "Volte controlando, sem deixar o peso bater."] },
+  remada: { g: "costas", n: "Remada sentada no cabo", m: "Costas", img: "Seated_Cable_Rows", reps: "10–12", step: 5, unit: "kg", eq: "Polia baixa + triângulo",
+    tips: ["Pés apoiados, joelhos levemente dobrados.", "Puxe até a barriga, juntando as escápulas.", "Não balance o tronco pra trás."] },
+  unilateral: { g: "costas", n: "Remada unilateral", m: "Costas", img: "One-Arm_Dumbbell_Row", reps: "10 cada lado", step: 2, unit: "kg", eq: "1 halter + banco",
+    tips: ["Joelho e mão do mesmo lado apoiados no banco.", "Puxe o halter em direção ao quadril.", "Faça todas de um lado e depois troque."] },
+  facepull: { g: "costas", n: "Face pull", m: "Trás do ombro e postura", img: "Face_Pull", reps: "15", step: 5, unit: "kg", eq: "Polia + corda",
+    tips: ["Polia na altura do rosto, segurando a corda.", "Puxe em direção ao rosto, abrindo as mãos.", "Bom pra postura de quem fica sentado."] },
+  /* ombros */
+  desenv: { g: "ombros", n: "Desenvolvimento com halteres", m: "Ombros", img: "Dumbbell_Shoulder_Press", reps: "10", step: 2, unit: "kg", eq: "Halteres + banco com encosto",
+    tips: ["Sentado, encosto reto, halteres na altura das orelhas.", "Empurre pra cima sem bater um no outro.", "Desça até os cotovelos ficarem um pouco abaixo dos ombros."] },
+  desenvm: { g: "ombros", n: "Desenvolvimento na máquina", m: "Ombros", img: "Leverage_Shoulder_Press", reps: "10–12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Pegada na altura dos ombros.", "Empurre pra cima até quase esticar.", "Desça devagar."] },
+  lateral: { g: "ombros", n: "Elevação lateral", m: "Ombros", img: "Side_Lateral_Raise", reps: "12–15", step: 1, unit: "kg", eq: "Halteres leves",
+    tips: ["Em pé, halteres ao lado do corpo.", "Suba os braços pelos lados até a altura dos ombros.", "Use peso leve: o ombro cansa rápido."] },
+  crucinv: { g: "ombros", n: "Crucifixo inverso na máquina", m: "Trás do ombro", img: "Reverse_Machine_Flyes", reps: "12–15", step: 5, unit: "kg", eq: "Máquina (voador ao contrário)",
+    tips: ["De frente pro encosto, braços esticados na frente.", "Abra os braços pra trás até a linha do corpo.", "Volte devagar."] },
+  /* braços */
+  rosca: { g: "bracos", n: "Rosca alternada", m: "Bíceps", img: "Dumbbell_Alternate_Bicep_Curl", reps: "10–12", step: 2, unit: "kg", eq: "Halteres",
+    tips: ["Cotovelos colados no corpo.", "Suba um halter de cada vez, girando a palma pra cima.", "Desça devagar, sem balançar."] },
+  martelo: { g: "bracos", n: "Rosca martelo", m: "Bíceps", img: "Hammer_Curls", reps: "12", step: 2, unit: "kg", eq: "Halteres",
+    tips: ["Palmas viradas uma pra outra, como quem segura um martelo.", "Suba os dois juntos ou alternando.", "Cotovelos parados ao lado do corpo."] },
+  roscam: { g: "bracos", n: "Rosca na máquina", m: "Bíceps", img: "Machine_Bicep_Curl", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Braços apoiados na almofada.", "Puxe a pegada em direção aos ombros.", "Desça devagar até quase esticar."] },
+  triceps: { g: "bracos", n: "Tríceps na polia com corda", m: "Tríceps", img: "Triceps_Pushdown_-_Rope_Attachment", reps: "12", step: 5, unit: "kg", eq: "Polia alta + corda",
+    tips: ["Cotovelos colados no corpo.", "Empurre a corda pra baixo, abrindo as pontas no final.", "Só o antebraço se mexe."] },
+  coice: { g: "bracos", n: "Tríceps coice", m: "Tríceps", img: "Tricep_Dumbbell_Kickback", reps: "12 cada lado", step: 1, unit: "kg", eq: "1 halter + banco",
+    tips: ["Apoiado no banco, cotovelo colado no corpo e dobrado.", "Estique o braço pra trás.", "Volte devagar."] },
+  paralela: { g: "bracos", n: "Paralela na máquina", m: "Tríceps e peito", img: "Dip_Machine", reps: "10–12", step: 5, unit: "kg", eq: "Máquina",
+    tips: ["Sentado, mãos nas pegadas ao lado do corpo.", "Empurre pra baixo até esticar os braços.", "Suba devagar."] },
+  /* abdômen */
+  prancha: { g: "abdomen", n: "Prancha", m: "Abdômen", img: "Plank", reps: "30 s", step: 10, unit: "s", eq: "Sem equipamento", imgFirst: 1,
+    tips: ["Antebraços no chão, cotovelos embaixo dos ombros.", "Corpo reto da cabeça ao calcanhar.", "Contraia a barriga e respire normal."] },
+  pranchalat: { g: "abdomen", n: "Prancha lateral", m: "Lateral do abdômen", img: "Side_Bridge", reps: "20 s cada lado", step: 5, unit: "s", eq: "Colchonete", imgFirst: 1,
+    tips: ["Deitado de lado, apoiado no antebraço.", "Suba o quadril até o corpo ficar reto.", "Segure e troque de lado."] },
+  deadbug: { g: "abdomen", n: "Dead bug", m: "Abdômen", img: "Dead_Bug", reps: "10 cada lado", step: 0, unit: "kg", eq: "Colchonete", w0: 0,
+    tips: ["Deitado, braços pro alto e joelhos a 90° no ar.", "Estique um braço e a perna oposta, devagar.", "Lombar sempre colada no chão."] },
+  abdpolia: { g: "abdomen", n: "Abdominal na polia", m: "Abdômen", img: "Cable_Crunch", reps: "15", step: 5, unit: "kg", eq: "Polia alta + corda", imgOk: false,
+    tips: ["Ajoelhado, corda atrás da cabeça.", "Enrole o tronco pra baixo, levando os cotovelos aos joelhos.", "Volte devagar."] },
+  pallof: { g: "abdomen", n: "Pallof press", m: "Abdômen (anti-rotação)", img: "Pallof_Press", reps: "10 cada lado", step: 5, unit: "kg", eq: "Polia",
+    tips: ["De lado pra polia, pegada no peito.", "Empurre os braços pra frente sem deixar o tronco girar.", "Volte e repita; depois troque de lado."] },
+};
+delete EX.abdpolia; // sem foto baixada ainda
+
+const DEFAULT_PLANS = {
+  A: ["legpress", "flexora", "supinoh", "puxada", "desenv", "prancha"],
+  B: ["goblet", "extensora", "supinom", "remada", "lateral", "rosca"],
+  C: ["stiff", "abdutora", "inclinado", "unilateral", "triceps", "martelo"],
+};
+const ORDER = ["A", "B", "C"];
+const SETS = 3;
+const HOLD_MS = 800;
+const DEFAULT_W = { legpress: 60, flexora: 25, goblet: 10, extensora: 20, stiff: 12, abdutora: 30, supinoh: 12, puxada: 35, desenv: 10, prancha: 30, supinom: 30, remada: 35, lateral: 5, rosca: 10, inclinado: 12, unilateral: 14, triceps: 20, martelo: 10 };
+
+/* ---------- estado (salvo no aparelho) ---------- */
+// PROD: versão do app (sem o caderno de notas). Começa sem histórico de exemplo e guarda numa chave própria.
+const PROD = !document.querySelector(".notes");
+const KEY = PROD ? "mygym-v1" : "minimo-proto-v2";
+const DAY = 864e5;
+function demoState() {
+  const now = Date.now();
+  if (PROD) return { settings: { rest: 60 }, plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)), history: [], weights: { ...DEFAULT_W }, last: {}, session: null };
+  return { settings: { rest: 60 },
+    plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)),
+    // ~5 semanas de exemplo, 2 a 3 treinos por semana, sempre na ordem A → B → C
+    history: [[31, "A"], [29, "B"], [27, "C"], [24, "A"], [22, "B"], [17, "C"], [15, "A"], [13, "B"], [10, "C"], [8, "A"], [6, "B"], [3, "C"]]
+      .map(([d, w]) => ({ w, date: now - d * DAY })),
+    weights: { ...DEFAULT_W }, last: {}, session: null };
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || demoState(); } catch { S = demoState(); }
+S.plans = S.plans || JSON.parse(JSON.stringify(DEFAULT_PLANS));
+for (const w of ORDER) S.plans[w] = S.plans[w].filter(id => EX[id]);
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+
+const lastOf = w => S.history.filter(h => h.w === w).sort((a, b) => b.date - a.date)[0];
+function nextWorkout() {
+  if (!S.history.length) return "A";
+  const last = [...S.history].sort((a, b) => b.date - a.date)[0];
+  return ORDER[(ORDER.indexOf(last.w) + 1) % ORDER.length];
+}
+const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
+function ago(ts) { const d = Math.round((startOfDay(Date.now()) - startOfDay(ts)) / DAY); return d <= 0 ? "hoje" : d === 1 ? "ontem" : `há ${d} dias`; }
+const estMin = w => Math.round((S.plans[w].length * SETS * (40 + S.settings.rest)) / 60 + 4);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const imgSrc = (e, k) => `img/${e.img}_${k ?? e.imgFirst ?? 0}.jpg`;
+const W0 = id => S.weights[id] ?? EX[id].w0 ?? (EX[id].unit === "s" ? 30 : 0);
+
+const ICON = {
+  pencil: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>`,
+  reset: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>`,
+  back: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`,
+  up: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>`,
+  down: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`,
+  x: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  plus: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  check: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  knee: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>`,
+};
+
+/* ---------- navegação ---------- */
+let view = S.session ? "workout" : "home";
+let editW = null;
+const $ = s => document.querySelector(s);
+const scrollEl = $("#scroll"), viewEl = $("#view");
+scrollEl.addEventListener("scroll", () => scrollEl.classList.toggle("scrolled", scrollEl.scrollTop > 4), { passive: true });
+
+function render() {
+  viewEl.innerHTML = ({ home: homeHTML, workout: workoutHTML, edit: editHTML, cal: calHTML })[view]();
+  $("#tabCal").classList.toggle("on", view === "cal");
+  ({ home: bindHome, workout: bindWorkout, edit: bindEdit, cal: bindCal })[view]();
+}
+function go(v) {
+  view = v; render(); scrollEl.scrollTop = 0; scrollEl.classList.remove("scrolled");
+  if (!REDUCED) viewEl.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: SPRING_SOFT });
+  wake(v === "workout");
+}
+
+/* ---------- início ---------- */
+function homeHTML() {
+  const nx = S.session ? S.session.w : nextWorkout();
+  // "Em andamento"/"Continuar" só quando já tem algo marcado; treino aberto e vazio continua sendo "Começar"
+  const inProg = !!S.session && (doneCount() > 0 || Object.values(S.session.sets || {}).some(n => n > 0));
+  const list = S.plans[nx];
+  const groups = [...new Set(list.map(id => EX[id].g))];
+  const legs = list.filter(id => EX[id].g === "pernas").length;
+  const l = lastOf(nx);
+  const dateStr = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "short" });
+  return `
+    <header class="glasshead">
+      <div class="eyebrow" style="text-transform:capitalize">${esc(dateStr)}</div>
+      <h1>MyGym</h1>
+    </header>
+    <section class="hero">
+      <div class="letter">${nx}</div>
+      <div class="tag">${inProg ? "Em andamento" : "Próximo da fila"}</div>
+      <h3>Treino ${nx}</h3>
+      <p>${inProg ? `${doneCount()} de ${list.length} exercícios feitos` : `${list.length} exercícios · ~${estMin(nx)} min${l ? " · último " + ago(l.date) : ""}`}</p>
+      <div class="chips">${groups.map(g => `<span class="chip ${g === "pernas" ? "leg" : ""}">${GROUPS[g]}${g === "pernas" && legs > 1 ? " ×" + legs : ""}</span>`).join("")}</div>
+      <button class="cta" data-start="${nx}">${inProg ? "Continuar" : "Começar"}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </section>
+
+    <div id="weekBox">${weekHTML()}</div>
+
+    <h2>Treinos</h2>
+    <div class="tiles">
+      ${ORDER.map(w => { const lw = lastOf(w); return `
+        <button class="tile ${w === nx ? "next" : ""}" data-start="${w}" aria-label="Treino ${w}">
+          ${w === nx ? `<span class="badge"></span>` : ""}
+          <span class="tl">${w}</span>
+          <span class="tmeta"><b>${lw ? ago(lw.date) : "nunca"}</b><span>${S.plans[w].length} exercícios</span></span>
+        </button>`; }).join("")}
+    </div>`;
+}
+let weekOff = 0;
+function weekHTML() {
+  const now = new Date(); const dow = (now.getDay() + 6) % 7;
+  const monday = startOfDay(now.getTime()) - (dow + 7 * weekOff) * DAY;
+  const fmt = ts => new Date(ts).toLocaleDateString("pt-BR", { day: "numeric", month: "short" }).replace(".", "");
+  const title = weekOff === 0 ? "Esta semana" : weekOff === 1 ? "Semana passada" : `${fmt(monday)} – ${fmt(monday + 6 * DAY)}`;
+  const oldest = S.history.length ? Math.min(...S.history.map(h => h.date)) : Date.now();
+  const cells = ["S", "T", "Q", "Q", "S", "S", "D"].map((lab, i) => {
+    const d0 = monday + i * DAY; const h = S.history.find(x => x.date >= d0 && x.date < d0 + DAY);
+    return `<div class="day ${h ? "on" : ""} ${weekOff === 0 && i === dow ? "today" : ""}"><span>${lab}</span><span class="dot">${h ? h.w : ""}</span><span class="num">${new Date(d0).getDate()}</span></div>`;
+  }).join("");
+  return `<div class="weekhead"><h2>${title}</h2><div class="weeknav">
+      <button data-wk="1" aria-label="Semana anterior" ${monday <= startOfDay(oldest) ? "disabled" : ""}>${ICON.back.replace(/22/g, "18")}</button>
+      <button data-wk="-1" aria-label="Próxima semana" ${weekOff === 0 ? "disabled" : ""}><span style="display:grid;transform:scaleX(-1)">${ICON.back.replace(/22/g, "18")}</span></button>
+    </div></div><div class="week">${cells}</div>`;
+}
+function bindWeek() {
+  viewEl.querySelectorAll("[data-wk]").forEach(b => b.onclick = () => {
+    const dir = +b.dataset.wk; weekOff = Math.max(0, weekOff + dir);
+    $("#weekBox").innerHTML = weekHTML(); bindWeek();
+    if (!REDUCED) $("#weekBox .week").animate([{ opacity: 0, transform: `translateX(${dir * -24}px)` }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING_SOFT });
+  });
+}
+/* ---------- calendário (mês inteiro) ---------- */
+let calOff = 0;
+function calHTML() {
+  const now = new Date();
+  const first = new Date(now.getFullYear(), now.getMonth() - calOff, 1);
+  const y = first.getFullYear(), m = first.getMonth();
+  const days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const t0 = first.getTime(), t1 = new Date(y, m + 1, 1).getTime();
+  const inMonth = S.history.filter(h => h.date >= t0 && h.date < t1).sort((a, b) => b.date - a.date);
+  const oldest = S.history.length ? Math.min(...S.history.map(h => h.date)) : Date.now();
+  const todayStart = startOfDay(Date.now());
+  const month = first.toLocaleDateString("pt-BR", { month: "long" });
+  let cells = ["S", "T", "Q", "Q", "S", "S", "D"].map(d => `<span class="wd">${d}</span>`).join("");
+  cells += `<span></span>`.repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    const d0 = new Date(y, m, d).getTime(), h = inMonth.find(x => x.date >= d0 && x.date < d0 + DAY);
+    cells += `<div class="cd ${h ? "on" : ""} ${d0 === todayStart ? "today" : ""} ${d0 > todayStart ? "future" : ""}"><span class="c">${d}</span><span class="lt">${h ? h.w : ""}</span></div>`;
+  }
+  const per = ORDER.map(w => `<div class="cs"><b>${inMonth.filter(h => h.w === w).length}</b><span>Treino ${w}</span></div>`).join("");
+  const fmt = ts => new Date(ts).toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+  return `
+    <header class="glasshead">
+      <div class="headrow"><button class="back" id="calBack">${ICON.back}Início</button></div>
+      <div class="headrow">
+        <div><div class="eyebrow">${y}</div><h1 style="text-transform:capitalize">${month}</h1></div>
+        <div class="weeknav">
+          <button data-mo="1" aria-label="Mês anterior" ${t0 <= startOfDay(oldest) ? "disabled" : ""}>${ICON.back.replace(/22/g, "18")}</button>
+          <button data-mo="-1" aria-label="Próximo mês" ${calOff === 0 ? "disabled" : ""}><span style="display:grid;transform:scaleX(-1)">${ICON.back.replace(/22/g, "18")}</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="cal" id="calGrid">${cells}</div>
+    <div class="calsum"><div class="cs big"><b>${inMonth.length}</b><span>${inMonth.length === 1 ? "treino" : "treinos"} no mês</span></div>${per}</div>
+    <h2>Dias de treino</h2>
+    ${inMonth.length ? `<div class="callist">${inMonth.map(h => `<div class="calrow"><span class="lt">${h.w}</span><span>Treino ${h.w}</span><span class="d">${fmt(h.date)}</span></div>`).join("")}</div>`
+      : `<p class="empty">Nenhum treino neste mês.</p>`}`;
+}
+function bindCal() {
+  $("#calBack").onclick = () => go("home");
+  viewEl.querySelectorAll("[data-mo]").forEach(b => b.onclick = () => {
+    const dir = +b.dataset.mo; calOff = Math.max(0, calOff + dir); render();
+    if (!REDUCED) $("#calGrid").animate([{ opacity: 0, transform: `translateX(${dir * -24}px)` }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING_SOFT });
+  });
+}
+function bindHome() { viewEl.querySelectorAll("[data-start]").forEach(b => b.onclick = () => startWorkout(b.dataset.start)); bindWeek(); }
+function startWorkout(w) {
+  if (!S.session || S.session.w !== w) { S.session = { w, started: Date.now(), sets: {}, done: {} }; save(); }
+  go("workout");
+}
+
+/* ---------- treino ---------- */
+const doneCount = () => S.session ? S.plans[S.session.w].filter(id => S.session.done[id]).length : 0;
+function workoutHTML() {
+  const w = S.session.w;
+  return `
+    <header class="glasshead">
+      <div class="headrow">
+        <button class="back" id="back">${ICON.back}Início</button>
+        <div class="iconrow">
+          <button class="iconbtn press" id="resetBtn" aria-label="Reiniciar treino">${ICON.reset}</button>
+          <button class="iconbtn press" id="editBtn" aria-label="Editar treino">${ICON.pencil}</button>
+        </div>
+      </div>
+      <h1>Treino ${w}</h1>
+      <div class="bar"><i id="barFill"></i></div>
+    </header>
+    <div class="exlist">${S.plans[w].map(cardHTML).join("")}</div>
+    <div id="finishBox"></div>`;
+}
+const RING_C = 2 * Math.PI * 29;
+function cardHTML(id) {
+  const e = EX[id], n = S.session.sets[id] || 0, done = !!S.session.done[id], last = S.last[id];
+  const noWeight = e.step === 0;
+  return `
+  <article class="ex ${done ? "done" : ""}" data-id="${id}">
+    <div class="row">
+      <button class="thumb" data-detail="${id}" aria-label="Ver como faz ${esc(e.n)}">
+        <img src="${imgSrc(e)}" alt="" loading="lazy">
+        <span class="info"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 11v6M12 7.5v.01"/></svg></span>
+      </button>
+      <div style="min-width:0">
+        <div class="name">${esc(e.n)}</div>
+        <div class="meta"><span class="muscle">${esc(e.m)}</span><span>${SETS} × ${esc(e.reps)}</span></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div>
+        ${noWeight ? `<div class="weight" style="justify-content:center"><div class="val"><b>Peso do corpo</b></div></div>` : `
+        <div class="weight">
+          <button data-w="-1" aria-label="Menos">−</button>
+          <div class="val"><b class="tabnums">${W0(id)} ${e.unit}</b></div>
+          <button data-w="1" aria-label="Mais">+</button>
+        </div>`}
+        <div class="setline"><span class="lbl">Séries</span><div class="pips">${[0, 1, 2].map(i => `<button class="pip ${i < n ? "on" : ""}" data-pip="${i}" aria-label="Série ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+      </div>
+      <div class="ctrl-right">
+        <button class="hold" aria-label="Segure para marcar o exercício como feito">
+          <svg class="ring" width="64" height="64" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="29" fill="none" stroke-width="4"/><circle class="fill" cx="32" cy="32" r="29" fill="none" stroke-width="4" stroke-dasharray="${RING_C}" stroke-dashoffset="${RING_C}"/></svg>
+          <span class="core"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </button>
+        <div class="holdhint">${done ? "feito" : "segure"}</div>
+      </div>
+    </div>
+  </article>`;
+}
+function patchProgress() {
+  const list = S.plans[S.session.w], d = doneCount();
+  $("#barFill").style.width = (list.length ? d / list.length * 100 : 0) + "%";
+  const all = list.length && d >= list.length;
+  $("#finishBox").innerHTML = all ? `
+    <div class="finish"><h3>Treino ${S.session.w} completo</h3><p>Fechando, o próximo da fila vira o ${ORDER[(ORDER.indexOf(S.session.w) + 1) % 3]}.</p>
+    <button class="cta" id="finishBtn">Concluir treino</button></div>` : "";
+  const fb = $("#finishBtn"); if (fb) fb.onclick = finishWorkout;
+}
+function bindWorkout() {
+  $("#back").onclick = () => go("home");
+  $("#editBtn").onclick = () => { editW = S.session.w; go("edit"); };
+  $("#resetBtn").onclick = () => confirmBox({
+    title: `Reiniciar Treino ${S.session.w}?`, text: "Tudo que você marcou neste treino volta pro zero. Os pesos ficam salvos.",
+    ok: "Reiniciar", onOk: () => { S.session.sets = {}; S.session.done = {}; save(); render(); toast("Treino reiniciado"); } });
+  viewEl.querySelectorAll(".ex").forEach(bindCard);
+  patchProgress();
+}
+function bindCard(card) {
+  const id = card.dataset.id, e = EX[id];
+  card.querySelector("[data-detail]").onclick = () => openDetail(id);
+  card.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
+    S.weights[id] = Math.max(0, W0(id) + e.step * +b.dataset.w); save();
+    card.querySelector(".val b").textContent = `${S.weights[id]} ${e.unit}`;
+  });
+  card.querySelectorAll("[data-pip]").forEach(p => p.onclick = () => {
+    const i = +p.dataset.pip, n = S.session.sets[id] || 0;
+    S.session.sets[id] = i < n ? i : i + 1; save();
+    card.querySelectorAll(".pip").forEach((q, k) => q.classList.toggle("on", k < S.session.sets[id]));
+    if (!REDUCED && S.session.sets[id] > n) p.animate([{ transform: "scale(.5)" }, { transform: "scale(1)" }], { duration: 500, easing: SPRING });
+  });
+  setupHold(card.querySelector(".hold"), () => toggleDone(card));
+}
+function toggleDone(card) {
+  const id = card.dataset.id, now = !S.session.done[id];
+  S.session.done[id] = now;
+  if (now && EX[id].step) S.last[id] = W0(id);
+  save();
+  card.classList.toggle("done", now);
+  card.querySelector(".holdhint").textContent = now ? "feito" : "segure";
+  const btn = card.querySelector(".hold");
+  if (!REDUCED) {
+    btn.animate([{ transform: "scale(.86)" }, { transform: "scale(1.18)", offset: .35 }, { transform: "scale(1)" }], { duration: 560, easing: SPRING });
+    if (now) card.animate([{ transform: "translateY(0)" }, { transform: "translateY(-7px)", offset: .3 }, { transform: "translateY(0)" }], { duration: 620, easing: SPRING });
+  }
+  patchProgress();
+  if (doneCount() >= S.plans[S.session.w].length) setTimeout(() => $("#finishBox")?.scrollIntoView({ behavior: "smooth", block: "center" }), 400);
+}
+function setupHold(btn, onDone) {
+  const fill = btn.querySelector(".fill");
+  let raf = 0, t0 = 0, active = false;
+  const set = p => fill.style.strokeDashoffset = RING_C * (1 - p);
+  const stop = () => {
+    if (!active) return; active = false; cancelAnimationFrame(raf); btn.classList.remove("pressing");
+    fill.style.transition = "stroke-dashoffset .3s ease-out"; set(0);
+  };
+  btn.addEventListener("pointerdown", ev => {
+    ev.preventDefault();
+    try { btn.setPointerCapture(ev.pointerId); } catch {}
+    active = true; t0 = performance.now(); fill.style.transition = "none"; btn.classList.add("pressing");
+    const tick = now => {
+      if (!active) return;
+      const p = Math.min(1, (now - t0) / HOLD_MS); set(p);
+      if (p >= 1) { active = false; btn.classList.remove("pressing"); onDone(); requestAnimationFrame(() => { fill.style.transition = "stroke-dashoffset .4s ease-out .2s"; set(0); }); }
+      else raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => btn.addEventListener(t, stop));
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+}
+function finishWorkout() {
+  S.history.push({ w: S.session.w, date: Date.now() });
+  const w = S.session.w; S.session = null; save();
+  stopTimer(); go("home"); toast(`Treino ${w} salvo`);
+}
+
+/* ---------- editar treino ---------- */
+function editHTML() {
+  const list = S.plans[editW];
+  const legs = list.filter(id => EX[id].g === "pernas").length;
+  return `
+    <header class="glasshead">
+      <div class="headrow">
+        <button class="back" id="edBack">${ICON.back}Treino ${S.session ? S.session.w : editW}</button>
+        <button class="pill-done press" id="edDone">Pronto</button>
+      </div>
+      <h1>Editar Treino ${editW}</h1>
+    </header>
+    <div class="edlist">
+      ${list.map((id, i) => { const e = EX[id]; return `
+        <div class="edrow" data-id="${id}">
+          <button class="thumb" data-detail="${id}" aria-label="Ver ${esc(e.n)}"><img src="${imgSrc(e)}" alt=""></button>
+          <div style="min-width:0"><div class="name">${esc(e.n)}</div><div class="m"><b>${GROUPS[e.g]}</b> · ${SETS} × ${esc(e.reps)}</div></div>
+          <div class="edbtns">
+            <button data-mv="-1" aria-label="Subir" ${i === 0 ? "disabled" : ""}>${ICON.up}</button>
+            <button data-mv="1" aria-label="Descer" ${i === list.length - 1 ? "disabled" : ""}>${ICON.down}</button>
+            <button class="rm" data-rm aria-label="Tirar do treino">${ICON.x}</button>
+          </div>
+        </div>`; }).join("") || `<div class="edtip">Treino vazio. Adicione exercícios abaixo.</div>`}
+    </div>
+    <button class="addbtn press" id="addEx">${ICON.plus}Adicionar exercício</button>
+    <div class="edtip">${legs >= 2 ? `<b>${legs} de perna</b> neste treino. Bom pro joelho.` : `<b>Só ${legs} de perna.</b> Pra fortalecer o joelho, vale manter 2 por treino.`} ${list.length > 6 ? `Com ${list.length} exercícios o treino passa de 40 min (~${estMin(editW)} min).` : `Dá uns ${estMin(editW)} min.`}</div>
+    <button class="textlink" id="edRestore">Voltar ao Treino ${editW} original</button>`;
+}
+function bindEdit() {
+  const back = () => go(S.session ? "workout" : "home");
+  $("#edBack").onclick = back; $("#edDone").onclick = () => { back(); toast(`Treino ${editW} salvo`); };
+  viewEl.querySelectorAll(".edrow").forEach(row => {
+    const id = row.dataset.id, list = S.plans[editW];
+    row.querySelector("[data-detail]").onclick = () => openDetail(id);
+    row.querySelectorAll("[data-mv]").forEach(b => b.onclick = () => {
+      const i = list.indexOf(id), j = i + +b.dataset.mv; if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]]; save(); rerenderEdit();
+      if (!REDUCED) viewEl.querySelector(`.edrow[data-id="${id}"]`)?.animate([{ transform: `translateY(${-b.dataset.mv * 30}px)` }, { transform: "none" }], { duration: 450, easing: SPRING_SOFT });
+    });
+    row.querySelector("[data-rm]").onclick = () => {
+      S.plans[editW] = list.filter(x => x !== id); save();
+      row.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(40px)" }], { duration: 200, easing: "ease-in" }).onfinish = rerenderEdit;
+    };
+  });
+  $("#addEx").onclick = openLibrary;
+  $("#edRestore").onclick = () => confirmBox({ title: `Voltar ao Treino ${editW} original?`, text: "A lista de exercícios volta a ser a sugerida no começo.", ok: "Voltar ao original",
+    onOk: () => { S.plans[editW] = [...DEFAULT_PLANS[editW]]; save(); rerenderEdit(); } });
+}
+function rerenderEdit() { const y = scrollEl.scrollTop; render(); scrollEl.scrollTop = y; }
+
+let libFilter = "pernas";
+function openLibrary() {
+  const draw = wrap => {
+    const list = S.plans[editW];
+    const ids = Object.keys(EX).filter(id => libFilter === "todos" || EX[id].g === libFilter);
+    wrap.querySelector(".filters").innerHTML = [["todos", "Todos"], ...Object.entries(GROUPS)].map(([k, v]) => `<button class="filter ${k === libFilter ? "on" : ""}" data-f="${k}">${v}</button>`).join("");
+    wrap.querySelector(".liblist").innerHTML = ids.map(id => { const e = EX[id], inn = list.includes(id); return `
+      <button class="librow ${inn ? "in" : ""}" data-add="${id}">
+        <span class="thumb"><img src="${imgSrc(e)}" alt="" loading="lazy"></span>
+        <span style="min-width:0"><div class="name">${esc(e.n)}</div><div class="m">${esc(e.m)}</div></span>
+        <span class="add">${inn ? ICON.check : ICON.plus}</span>
+      </button>`; }).join("");
+    wrap.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { libFilter = b.dataset.f; draw(wrap); });
+    wrap.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+      const id = b.dataset.add, l = S.plans[editW];
+      if (l.includes(id)) S.plans[editW] = l.filter(x => x !== id); else l.push(id);
+      save(); draw(wrap); rerenderEdit();
+      const nb = wrap.querySelector(`[data-add="${id}"] .add`); if (nb && !REDUCED) nb.animate([{ transform: "scale(.6)" }, { transform: "scale(1)" }], { duration: 500, easing: SPRING });
+    });
+  };
+  openSheet(`<h3 style="margin:2px 0 4px">Adicionar ao Treino ${editW}</h3><div class="sub">Toque pra adicionar ou tirar. Todas as fotos são reais.</div>
+    <div class="filters"></div><div class="liblist"></div>`, draw);
+}
+
+/* ---------- timer de descanso (só começa no botão) ---------- */
+const BIG_C = 2 * Math.PI * 132, MINI_C = 2 * Math.PI * 38;
+let T = null;
+const overlay = $("#overlay");
+function startTimer(sec = S.settings.rest) {
+  clearInterval(T?.iv);
+  T = { end: Date.now() + sec * 1000, total: sec, iv: 0, done: false };
+  overlay.classList.remove("end"); $("#tlabel").textContent = "Descanso"; $("#tSkip").textContent = "Pular";
+  showOverlay(); tickTimer(); T.iv = setInterval(tickTimer, 250);
+}
+function tickTimer() {
+  const btnInner = $("#timerBtnInner"), mini = $("#miniFill");
+  if (!T) { btnInner.innerHTML = `<span class="n">${S.settings.rest}</span>`; mini.style.strokeDashoffset = MINI_C; return; }
+  const left = Math.max(0, Math.ceil((T.end - Date.now()) / 1000));
+  const frac = Math.max(0, (T.end - Date.now()) / 1000 / T.total);
+  $("#bigNum").textContent = left;
+  $("#bigFill").style.strokeDashoffset = BIG_C * (1 - frac);
+  btnInner.innerHTML = `<span class="n">${left}</span>`;
+  mini.style.strokeDashoffset = MINI_C * (1 - frac);
+  if (left === 0 && !T.done) {
+    T.done = true; overlay.classList.add("end"); $("#tlabel").textContent = "Bora, próxima série"; $("#tSkip").textContent = "Ok";
+    if (overlay.hidden) showOverlay();
+    if (!REDUCED) $("#bigNum").animate([{ transform: "scale(1)" }, { transform: "scale(1.15)", offset: .3 }, { transform: "scale(1)" }], { duration: 600, easing: SPRING });
+    setTimeout(() => { if (T && T.done) stopTimer(); }, 4000);
+  }
+}
+function stopTimer() { clearInterval(T?.iv); T = null; hideOverlay(); tickTimer(); }
+function showOverlay() {
+  if (!overlay.hidden) return; overlay.hidden = false;
+  if (!REDUCED) { overlay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
+    overlay.querySelector(".bigring").animate([{ transform: "scale(.7)" }, { transform: "scale(1)" }], { duration: 560, easing: SPRING_SOFT }); }
+}
+function hideOverlay() {
+  if (overlay.hidden) return;
+  if (REDUCED) { overlay.hidden = true; return; }
+  overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).onfinish = () => overlay.hidden = true;
+}
+$("#timerBtn").onclick = () => { if (T) showOverlay(); else startTimer(); };
+$("#tSkip").onclick = stopTimer;
+$("#tHide").onclick = hideOverlay;
+$("#tPlus").onclick = () => { if (!T) return; T.end += 15000; T.total += 15; T.done = false; overlay.classList.remove("end"); $("#tSkip").textContent = "Pular"; $("#tlabel").textContent = "Descanso"; tickTimer(); };
+$("#tMinus").onclick = () => { if (!T) return; T.end = Math.max(Date.now() + 1000, T.end - 15000); tickTimer(); };
+
+/* tela acesa durante o treino */
+let lock = null;
+async function wake(on) { try { if (on && !lock && navigator.wakeLock) lock = await navigator.wakeLock.request("screen"); else if (!on && lock) { await lock.release(); lock = null; } } catch {} }
+
+/* ---------- folhas e confirmação ---------- */
+let photoIv = 0;
+function openSheet(html, onOpen) {
+  clearInterval(photoIv);
+  const host = $("#sheetHost");
+  host.innerHTML = `<div class="sheetwrap"><div class="sheet" role="dialog"><div class="grab"></div>${html}</div></div>`;
+  const wrap = host.firstElementChild;
+  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add("open")));
+  wrap.onclick = e => { if (e.target === wrap) closeSheet(); };
+  onOpen && onOpen(wrap);
+}
+function closeSheet() {
+  clearInterval(photoIv);
+  const wrap = $("#sheetHost .sheetwrap"); if (!wrap) return;
+  wrap.querySelector(".sheet").style.transition = "transform .22s ease-in"; wrap.classList.remove("open");
+  setTimeout(() => { if ($("#sheetHost").firstElementChild === wrap) $("#sheetHost").innerHTML = ""; }, 230);
+}
+function confirmBox({ title, text, ok, onOk }) {
+  const host = $("#dialogHost");
+  host.innerHTML = `<div class="dialogwrap"><div class="dialog" role="alertdialog" aria-label="${esc(title)}"><h3>${esc(title)}</h3><p>${esc(text)}</p>
+    <div class="btns"><button class="ok">${esc(ok)}</button><button class="cancel">Cancelar</button></div></div></div>`;
+  const wrap = host.firstElementChild, box = wrap.firstElementChild;
+  if (!REDUCED) { wrap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); box.animate([{ transform: "scale(.85)" }, { transform: "scale(1)" }], { duration: 500, easing: SPRING_SOFT }); }
+  const close = () => { wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).onfinish = () => host.innerHTML = ""; };
+  box.querySelector(".cancel").onclick = close;
+  wrap.onclick = e => { if (e.target === wrap) close(); };
+  box.querySelector(".ok").onclick = () => { close(); onOk(); };
+}
+function openDetail(id) {
+  const e = EX[id];
+  openSheet(`
+    <div class="photo"><img src="${imgSrc(e, 0)}" alt="${esc(e.n)}, posição inicial"><img src="${imgSrc(e, 1)}" alt="${esc(e.n)}, posição final" style="opacity:0"><span class="step">Início</span></div>
+    <h3>${esc(e.n)}</h3>
+    <div class="sub">${esc(e.m)} · ${esc(e.eq)} · ${SETS} × ${esc(e.reps)}</div>
+    <ol class="steps">${e.tips.map(t => `<li><span>${esc(t)}</span></li>`).join("")}</ol>
+    ${e.knee ? `<div class="tipbox"><b>Joelho:</b> ${esc(e.knee)}</div>` : ""}
+    ${e.step ? `<div class="tipbox"><b>Quando subir o peso:</b> se nas 3 séries você fez todas as repetições com folga, sobe um degrau na próxima vez. Se a última série não fechou, mantém.</div>` : ""}
+    <div class="credit">Foto: Free Exercise DB (domínio público)</div>`, wrap => {
+      const imgs = wrap.querySelectorAll(".photo img"), lab = wrap.querySelector(".step"); let k = 0;
+      photoIv = setInterval(() => { k ^= 1; imgs[1].style.opacity = k; lab.textContent = k ? "Fim" : "Início"; }, 1300);
+    });
+}
+$("#tabSettings").onclick = () => openSheet(`<h3 style="margin-top:4px">Ajustes</h3>
+    <div class="setrow"><div><div class="k">Tempo de descanso</div><div class="d">Usado pelo botão do meio</div></div>
+      <div class="stepper"><button data-rest="-15" aria-label="Menos 15 segundos">−</button><b id="restVal">${S.settings.rest} s</b><button data-rest="15" aria-label="Mais 15 segundos">+</button></div></div>
+    <button class="danger" id="wipe">Apagar histórico e pesos</button>`, wrap => {
+  wrap.querySelectorAll("[data-rest]").forEach(b => b.onclick = () => {
+    S.settings.rest = Math.min(240, Math.max(15, S.settings.rest + +b.dataset.rest)); save();
+    wrap.querySelector("#restVal").textContent = S.settings.rest + " s"; if (!T) tickTimer();
+  });
+  wrap.querySelector("#wipe").onclick = () => confirmBox({ title: "Apagar tudo?", text: "Some o histórico de treinos e os pesos salvos. Os treinos editados continuam.", ok: "Apagar",
+    onOk: () => { S = { settings: S.settings, plans: S.plans, history: [], weights: {}, last: {}, session: null }; save(); closeSheet(); stopTimer(); go("home"); toast("Tudo apagado"); } });
+});
+// calendário: abre a tela do mês; tocar de novo volta pro início
+$("#tabCal").onclick = () => { closeSheet(); if (view === "cal") go("home"); else { calOff = 0; go("cal"); } };
+if ($("#resetDemo")) $("#resetDemo").onclick = () => { S = demoState(); save(); closeSheet(); stopTimer(); go("home"); toast("Dados de exemplo de volta"); };
+
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; $("#screen").appendChild(t);
+  t.animate([{ transform: "translateY(-30px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: SPRING_SOFT });
+  setTimeout(() => t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = () => t.remove(), 2000);
+}
+
+render(); tickTimer(); if (view === "workout") wake(true);
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</html>
