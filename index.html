@@ -4,7 +4,7 @@
 <title>MyGym</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="MyGym">
 <meta name="theme-color" content="#050706">
 <link rel="manifest" href="manifest.webmanifest">
@@ -331,9 +331,7 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
   body { display: block; padding: 0; }
   .notes, .island, .statusbar { display: none; }
   .phone { width: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-  /* tela inteira: 100lvh vai até o fim físico da tela (no app da tela de início o iPhone às vezes calcula a altura menor e o menu "flutua");
-     o JS ainda ajusta pela altura real da tela quando aberto pelo ícone */
-  .screen { position: fixed; top: 0; left: 0; right: 0; bottom: auto; width: auto; height: 100vh; height: 100lvh; border-radius: 0; }
+  .screen { position: fixed; inset: 0; width: auto; height: auto; border-radius: 0; }
   .scroll { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
   .tabbar { height: auto; padding-top: 10px; padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px); }
   .timerbtn { margin-top: -26px; }
@@ -559,7 +557,7 @@ const ICON = {
 };
 
 /* ---------- navegação ---------- */
-let view = S.session ? "workout" : "home";
+let view = "home";   // abre sempre no início; um treino em andamento aparece como "Continuar" no card principal
 let editW = null;
 const $ = s => document.querySelector(s);
 const scrollEl = $("#scroll"), viewEl = $("#view");
@@ -995,20 +993,6 @@ $("#tabSettings").onclick = () => openSheet(`<h3 style="margin-top:4px">Ajustes<
 // calendário: abre a tela do mês; tocar de novo volta pro início
 $("#tabCal").onclick = () => { closeSheet(); if (view === "cal") go("home"); else { calOff = 0; go("cal"); } };
 if ($("#resetDemo")) $("#resetDemo").onclick = () => { S = demoState(); save(); closeSheet(); stopTimer(); go("home"); toast("Dados de exemplo de volta"); };
-
-/* ---------- altura da tela no app da tela de início ----------
-   Aberto pelo ícone, o iPhone pode informar uma altura menor que a tela (descontando a barra de status),
-   e aí o menu de baixo fica solto. Usamos a altura física da tela, que no app em tela cheia é a área toda. */
-function fitScreen() {
-  const el = $("#screen");
-  if (!navigator.standalone || !matchMedia("(max-width: 520px)").matches) { el.style.height = ""; return; }
-  const portrait = matchMedia("(orientation: portrait)").matches;
-  const full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-  el.style.height = Math.max(innerHeight, full) + "px";
-}
-fitScreen();
-addEventListener("resize", fitScreen);
-addEventListener("orientationchange", () => setTimeout(fitScreen, 300));
 
 /* ---------- vibração em todo toque ---------- */
 const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
