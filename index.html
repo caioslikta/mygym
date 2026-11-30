@@ -335,6 +335,11 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
   .scroll { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
   .tabbar { height: auto; padding-top: 10px; padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px); }
   .timerbtn { margin-top: -26px; }
+  /* iPhone com a tela "encurtada" (o app termina ~47 pt antes do fim e o resto fica preto):
+     o menu desce pro fim do que dá pra desenhar e escurece pra emendar com a faixa preta de baixo */
+  .short-vp .tabbar { padding-top: 8px; padding-bottom: 10px; }
+  .short-vp .tabbar::before { background: rgba(0,0,0,.9); border-top-color: rgba(220,255,235,.07); }
+  .short-vp .scroll { padding-bottom: 100px; }
   .toast { top: calc(env(safe-area-inset-top, 0px) + 12px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -993,6 +998,23 @@ $("#tabSettings").onclick = () => openSheet(`<h3 style="margin-top:4px">Ajustes<
 // calendário: abre a tela do mês; tocar de novo volta pro início
 $("#tabCal").onclick = () => { closeSheet(); if (view === "cal") go("home"); else { calOff = 0; go("cal"); } };
 if ($("#resetDemo")) $("#resetDemo").onclick = () => { S = demoState(); save(); closeSheet(); stopTimer(); go("home"); toast("Dados de exemplo de volta"); };
+
+/* ---------- tela encurtada no app da tela de início ----------
+   Bug do iPhone: aberto pelo ícone, o app às vezes desenha a partir do topo (por baixo do relógio) mas termina
+   a altura da barra de status antes do fim da tela. Nesse caso o espaço do "tracinho" já fica fora do app,
+   então o menu não precisa da folga de baixo. */
+const safeProbe = Object.assign(document.createElement("div"), { style: "position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px)" });
+document.body.appendChild(safeProbe);
+function checkShortViewport() {
+  const safeTop = parseFloat(getComputedStyle(safeProbe).paddingTop) || 0;
+  const portrait = matchMedia("(orientation: portrait)").matches;
+  const full = Math.max(screen.width, screen.height);
+  const short = !!navigator.standalone && portrait && safeTop > 0 && innerHeight < full - 10;
+  document.documentElement.classList.toggle("short-vp", short);
+}
+checkShortViewport();
+addEventListener("resize", checkShortViewport);
+addEventListener("orientationchange", () => setTimeout(checkShortViewport, 300));
 
 /* ---------- vibração em todo toque ---------- */
 const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
