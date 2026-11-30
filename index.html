@@ -47,6 +47,10 @@ body {
 * { box-sizing: border-box; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+/* vibração no iPhone: um rótulo invisível por cima de cada botão aciona um interruptor escondido (o toque do dedo precisa ser de verdade) */
+:where(button) { position: relative; }
+.haptic { position: fixed; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: .01; pointer-events: none; }
+.hap { position: absolute; inset: 0; z-index: 3; border-radius: inherit; -webkit-tap-highlight-color: transparent; cursor: pointer; }
 .press { transition: transform .42s var(--spring); }
 .press:active { transform: scale(.9); transition-duration: .07s; }
 
@@ -319,14 +323,18 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 
 /* ---------- celular de verdade: sem moldura, sem notas ---------- */
 @media (max-width: 520px) {
-  :root { --top: calc(env(safe-area-inset-top, 0px) + 16px); }
+  /* topo: mais folga abaixo do relógio */
+  :root { --top: calc(env(safe-area-inset-top, 0px) + 30px); }
   html, body { background: var(--bg); }
   body { display: block; padding: 0; }
   .notes, .island, .statusbar { display: none; }
   .phone { width: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-  .screen { position: fixed; inset: 0; width: auto; height: auto; border-radius: 0; }
+  /* tela inteira: 100lvh vai até o fim físico da tela (no app da tela de início o iPhone às vezes calcula a altura menor e o menu "flutua");
+     o JS ainda ajusta pela altura real da tela quando aberto pelo ícone */
+  .screen { position: fixed; top: 0; left: 0; right: 0; bottom: auto; width: auto; height: 100vh; height: 100lvh; border-radius: 0; }
   .scroll { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-  .tabbar { height: auto; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
+  .tabbar { height: auto; padding-top: 10px; padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px); }
+  .timerbtn { margin-top: -26px; }
   .toast { top: calc(env(safe-area-inset-top, 0px) + 12px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -334,6 +342,7 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 }
 </style>
 
+<input type="checkbox" switch id="hsw" class="haptic" tabindex="-1" aria-hidden="true">
 <div class="phone">
   <div class="screen" id="screen">
     <div class="island"></div>
@@ -787,8 +796,8 @@ function setupHold(btn, onDone) {
     fill.style.transition = "stroke-dashoffset .3s ease-out"; set(0);
   };
   btn.addEventListener("pointerdown", ev => {
+    // sem setPointerCapture: com ele o clique final cai no botão e não no rótulo de vibração, e o iPhone não vibra
     ev.preventDefault();
-    try { btn.setPointerCapture(ev.pointerId); } catch {}
     active = true; t0 = performance.now(); fill.style.transition = "none"; btn.classList.add("pressing");
     const tick = now => {
       if (!active) return;
@@ -798,7 +807,7 @@ function setupHold(btn, onDone) {
     };
     raf = requestAnimationFrame(tick);
   });
-  ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => btn.addEventListener(t, stop));
+  ["pointerup", "pointercancel", "pointerleave"].forEach(t => btn.addEventListener(t, stop));
   btn.addEventListener("contextmenu", e => e.preventDefault());
 }
 function finishWorkout() {
@@ -984,6 +993,39 @@ $("#tabSettings").onclick = () => openSheet(`<h3 style="margin-top:4px">Ajustes<
 // calendário: abre a tela do mês; tocar de novo volta pro início
 $("#tabCal").onclick = () => { closeSheet(); if (view === "cal") go("home"); else { calOff = 0; go("cal"); } };
 if ($("#resetDemo")) $("#resetDemo").onclick = () => { S = demoState(); save(); closeSheet(); stopTimer(); go("home"); toast("Dados de exemplo de volta"); };
+
+/* ---------- altura da tela no app da tela de início ----------
+   Aberto pelo ícone, o iPhone pode informar uma altura menor que a tela (descontando a barra de status),
+   e aí o menu de baixo fica solto. Usamos a altura física da tela, que no app em tela cheia é a área toda. */
+function fitScreen() {
+  const el = $("#screen");
+  if (!navigator.standalone || !matchMedia("(max-width: 520px)").matches) { el.style.height = ""; return; }
+  const portrait = matchMedia("(orientation: portrait)").matches;
+  const full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  el.style.height = Math.max(innerHeight, full) + "px";
+}
+fitScreen();
+addEventListener("resize", fitScreen);
+addEventListener("orientationchange", () => setTimeout(fitScreen, 300));
+
+/* ---------- vibração em todo toque ---------- */
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function armHaptics() {
+  document.querySelectorAll("button:not([data-hap])").forEach(b => {
+    b.dataset.hap = "1";
+    const l = document.createElement("label"); l.className = "hap"; l.htmlFor = "hsw"; l.setAttribute("aria-hidden", "true");
+    b.appendChild(l);
+  });
+}
+armHaptics();
+new MutationObserver(armHaptics).observe(document.body, { childList: true, subtree: true });
+// segura o clique um instante: se o botão redesenhar a tela na hora, o rótulo sumiria antes de acionar o interruptor
+document.addEventListener("click", e => {
+  const l = e.target.closest && e.target.closest(".hap"); if (!l) return;
+  e.stopPropagation(); const b = l.parentElement;
+  if (!IS_IOS && navigator.vibrate) navigator.vibrate(10);
+  setTimeout(() => { if (!b.disabled) b.click(); }, 0);
+}, true);
 
 function toast(msg) {
   const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; $("#screen").appendChild(t);
