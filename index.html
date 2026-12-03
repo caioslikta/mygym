@@ -136,7 +136,28 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .cd.on .c { background: var(--neon); color: var(--neon-ink); font-weight: 700; }
 .cd.today .c { outline: 1.5px solid rgba(255,255,255,.4); outline-offset: 1px; }
 .cd.future .c { color: rgba(213,221,217,.35); }
-.calsum { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+.calsum { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.calsum .cs { padding: 11px 9px; font-size: 10.5px; }
+/* ordem do exercício e prévia */
+.ex .ord, .peekrow .ord { position: absolute; top: 9px; right: 10px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; display: grid; place-items: center;
+  font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); background: rgba(255,255,255,.06); }
+.ex.done .ord { color: var(--neon); background: var(--neon-dim); }
+.ex .name { padding-right: 20px; }
+.peeklist { display: grid; gap: 8px; }
+.peekrow { position: relative; display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.peekrow .thumb { width: 52px; height: 52px; border-radius: 12px; }
+.peekrow .name { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; padding-right: 18px; }
+.peekrow .m { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.peekrow .m b { color: var(--neon); font-weight: 500; }
+.peekrow .pw { font-size: 13px; color: #cfd8d3; font-weight: 600; align-self: end; }
+.coringa { font-size: 13px; font-weight: 600; vertical-align: middle; padding: 3px 9px; border-radius: 99px; background: var(--neon-dim); color: var(--neon); letter-spacing: 0; }
+.dnote { margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 13.5px; color: #cfd8d3; line-height: 1.45; }
+.dcard { width: 100%; margin-top: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 22px;
+  background: var(--surface); border: 1px dashed rgba(255,255,255,.14); color: var(--muted); transition: transform .42s var(--spring); }
+.dcard:active { transform: scale(.97); transition-duration: .07s; }
+.dcard .tl { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -.04em; color: #e8eee9; }
+.dcard .dtxt { display: grid; gap: 2px; font-size: 12.5px; }
+.dcard .dtxt b { color: var(--text); font-size: 15px; font-weight: 600; }
 .cs { display: grid; gap: 2px; padding: 12px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
 .cs b { font-family: var(--font-display); font-size: 22px; color: var(--text); font-variant-numeric: tabular-nums; }
 .cs.big b { color: var(--neon); }
@@ -494,6 +515,9 @@ const EX = {
   /* abdômen */
   prancha: { g: "abdomen", n: "Prancha", m: "Abdômen", img: "Plank", reps: "30 s", step: 10, unit: "s", eq: "Sem equipamento", imgFirst: 1,
     tips: ["Antebraços no chão, cotovelos embaixo dos ombros.", "Corpo reto da cabeça ao calcanhar.", "Contraia a barriga e respire normal."] },
+  declinado: { g: "abdomen", n: "Abdominal no banco declinado", m: "Abdômen", img: "Decline_Crunch", reps: "12–15", step: 0, unit: "kg", eq: "Banco declinado", w0: 0,
+    tips: ["Trave as pernas nos rolos e deite no banco, braços cruzados em X no peito.", "Suba enrolando o tronco, só até as escápulas saírem do banco.", "Desça devagar, sem deixar o corpo cair."],
+    knee: "Prenda os pés sem forçar o joelho. Se o apoio incomodar, escolha um degrau de inclinação mais baixo." },
   pranchalat: { g: "abdomen", n: "Prancha lateral", m: "Lateral do abdômen", img: "Side_Bridge", reps: "20 s cada lado", step: 5, unit: "s", eq: "Colchonete", imgFirst: 1,
     tips: ["Deitado de lado, apoiado no antebraço.", "Suba o quadril até o corpo ficar reto.", "Segure e troque de lado."] },
   deadbug: { g: "abdomen", n: "Dead bug", m: "Abdômen", img: "Dead_Bug", reps: "10 cada lado", step: 0, unit: "kg", eq: "Colchonete", w0: 0,
@@ -505,11 +529,18 @@ const EX = {
 };
 delete EX.abdpolia; // sem foto baixada ainda
 
+/* Ordem: o exercício grande de perna primeiro (mais energia e controle pro joelho), depois empurrar e puxar do tronco,
+   a segunda perna (mais leve, isolada), braço/ombro pequeno e o abdômen por último (ele segura a postura nos outros). */
 const DEFAULT_PLANS = {
-  A: ["legpress", "flexora", "supinoh", "puxada", "desenv", "prancha"],
-  B: ["goblet", "extensora", "supinom", "remada", "lateral", "rosca"],
-  C: ["stiff", "abdutora", "inclinado", "unilateral", "triceps", "martelo"],
+  A: ["legpress", "supinoh", "puxada", "flexora", "desenv", "declinado"],
+  B: ["goblet", "supinom", "remada", "extensora", "lateral", "rosca", "declinado"],
+  C: ["stiff", "inclinado", "unilateral", "abdutora", "triceps", "martelo"],
+  D: ["legpress", "supinom", "puxada", "abdutora", "remada"],
 };
+const PLAN_VER = 2;
+// D é o coringa: fora do rodízio, 2 séries e carga mais leve, guardada à parte pra não baixar a carga dos outros treinos
+const setsOf = w => w === "D" ? 2 : 3;
+const ALL = ["A", "B", "C", "D"];
 const ORDER = ["A", "B", "C"];
 const SETS = 3;
 const HOLD_MS = 800;
@@ -533,21 +564,45 @@ function demoState() {
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || demoState(); } catch { S = demoState(); }
 S.plans = S.plans || JSON.parse(JSON.stringify(DEFAULT_PLANS));
-for (const w of ORDER) S.plans[w] = S.plans[w].filter(id => EX[id]);
+/* migração dos planos salvos (histórico, pesos e sessão ficam intactos):
+   v2 troca a prancha pelo abdominal no banco declinado, põe ele no B, aplica a ordem nova e cria o D */
+if ((S.planVer || 1) < 2) {
+  const fixOrder = (w, list) => {
+    const rank = id => { const i = DEFAULT_PLANS[w].indexOf(id); return i < 0 ? 99 : i; };
+    return [...list].sort((a, b) => rank(a) - rank(b));   // os que você adicionou ficam no fim, na ordem em que estavam
+  };
+  S.plans.A = S.plans.A.map(id => id === "prancha" ? "declinado" : id);
+  S.plans.B = S.plans.B.map(id => id === "prancha" ? "declinado" : id);
+  if (!S.plans.B.includes("declinado")) S.plans.B.push("declinado");
+  for (const w of ORDER) S.plans[w] = fixOrder(w, [...new Set(S.plans[w])]);
+  S.planVer = PLAN_VER;
+}
+if (!S.plans.D) S.plans.D = [...DEFAULT_PLANS.D];
+for (const w of ALL) S.plans[w] = S.plans[w].filter(id => EX[id]);
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+save();
 
 const lastOf = w => S.history.filter(h => h.w === w).sort((a, b) => b.date - a.date)[0];
-function nextWorkout() {
-  if (!S.history.length) return "A";
-  const last = [...S.history].sort((a, b) => b.date - a.date)[0];
+function nextWorkout() {   // o D não mexe na fila: vale o último A/B/C feito
+  const hist = S.history.filter(h => ORDER.includes(h.w));
+  if (!hist.length) return "A";
+  const last = hist.sort((a, b) => b.date - a.date)[0];
   return ORDER[(ORDER.indexOf(last.w) + 1) % ORDER.length];
 }
 const startOfDay = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
 function ago(ts) { const d = Math.round((startOfDay(Date.now()) - startOfDay(ts)) / DAY); return d <= 0 ? "hoje" : d === 1 ? "ontem" : `há ${d} dias`; }
-const estMin = w => Math.round((S.plans[w].length * SETS * (40 + S.settings.rest)) / 60 + 4);
+const estMin = w => Math.round((S.plans[w].length * setsOf(w) * (40 + S.settings.rest)) / 60 + 4);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const imgSrc = (e, k) => `img/${e.img}_${k ?? e.imgFirst ?? 0}.jpg`;
-const W0 = id => S.weights[id] ?? EX[id].w0 ?? (EX[id].unit === "s" ? 30 : 0);
+/* carga por exercício (não por treino): o mesmo exercício em A, B ou C usa a última carga que você deixou nele.
+   No D a carga é guardada à parte e começa em ~75% da normal. */
+const wKey = (id, w) => w === "D" ? "D:" + id : id;
+const baseW = id => S.weights[id] ?? DEFAULT_W[id] ?? EX[id].w0 ?? (EX[id].unit === "s" ? 30 : 0);
+const W0 = (id, w = S.session && S.session.w) => {
+  if (w !== "D") return baseW(id);
+  if (S.weights["D:" + id] != null) return S.weights["D:" + id];
+  const e = EX[id]; return e.step && e.unit === "kg" ? Math.max(0, Math.round(baseW(id) * .75 / e.step) * e.step) : baseW(id);
+};
 
 const ICON = {
   pencil: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>`,
@@ -569,9 +624,9 @@ const scrollEl = $("#scroll"), viewEl = $("#view");
 scrollEl.addEventListener("scroll", () => scrollEl.classList.toggle("scrolled", scrollEl.scrollTop > 4), { passive: true });
 
 function render() {
-  viewEl.innerHTML = ({ home: homeHTML, workout: workoutHTML, edit: editHTML, cal: calHTML })[view]();
+  viewEl.innerHTML = ({ home: homeHTML, workout: workoutHTML, edit: editHTML, cal: calHTML, peek: peekHTML })[view]();
   $("#tabCal").classList.toggle("on", view === "cal");
-  ({ home: bindHome, workout: bindWorkout, edit: bindEdit, cal: bindCal })[view]();
+  ({ home: bindHome, workout: bindWorkout, edit: bindEdit, cal: bindCal, peek: bindPeek })[view]();
 }
 function go(v) {
   view = v; render(); scrollEl.scrollTop = 0; scrollEl.classList.remove("scrolled");
@@ -609,12 +664,17 @@ function homeHTML() {
     <h2>Treinos</h2>
     <div class="tiles">
       ${ORDER.map(w => { const lw = lastOf(w); return `
-        <button class="tile ${w === nx ? "next" : ""}" data-start="${w}" aria-label="Treino ${w}">
+        <button class="tile ${w === nx ? "next" : ""}" data-peek="${w}" aria-label="Ver o Treino ${w}">
           ${w === nx ? `<span class="badge"></span>` : ""}
           <span class="tl">${w}</span>
           <span class="tmeta"><b>${lw ? ago(lw.date) : "nunca"}</b><span>${S.plans[w].length} exercícios</span></span>
         </button>`; }).join("")}
-    </div>`;
+    </div>
+    <button class="dcard" data-peek="D" aria-label="Ver o Treino D, coringa">
+      <span class="tl">D</span>
+      <span class="dtxt"><b>Coringa</b><span>Volta leve · ${S.plans.D.length} exercícios · ~${estMin("D")} min</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>`;
 }
 let weekOff = 0;
 function weekHTML() {
@@ -657,7 +717,7 @@ function calHTML() {
     const d0 = new Date(y, m, d).getTime(), h = inMonth.find(x => x.date >= d0 && x.date < d0 + DAY);
     cells += `<div class="cd ${h ? "on" : ""} ${d0 === todayStart ? "today" : ""} ${d0 > todayStart ? "future" : ""}"><span class="c">${d}</span><span class="lt">${h ? h.w : ""}</span></div>`;
   }
-  const per = ORDER.map(w => `<div class="cs"><b>${inMonth.filter(h => h.w === w).length}</b><span>Treino ${w}</span></div>`).join("");
+  const per = ALL.map(w => `<div class="cs"><b>${inMonth.filter(h => h.w === w).length}</b><span>Treino ${w}</span></div>`).join("");
   const fmt = ts => new Date(ts).toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
   return `
     <header class="glasshead">
@@ -683,10 +743,49 @@ function bindCal() {
     if (!REDUCED) $("#calGrid").animate([{ opacity: 0, transform: `translateX(${dir * -24}px)` }, { opacity: 1, transform: "none" }], { duration: 420, easing: SPRING_SOFT });
   });
 }
-function bindHome() { viewEl.querySelectorAll("[data-start]").forEach(b => b.onclick = () => startWorkout(b.dataset.start)); bindWeek(); }
+function bindHome() {
+  viewEl.querySelectorAll("[data-start]").forEach(b => b.onclick = () => startWorkout(b.dataset.start));
+  // blocos só mostram o treino; o que está em andamento abre direto
+  viewEl.querySelectorAll("[data-peek]").forEach(b => b.onclick = () => {
+    const w = b.dataset.peek;
+    if (S.session && S.session.w === w) go("workout"); else { peekW = w; go("peek"); }
+  });
+  bindWeek();
+}
+const hasProgress = () => !!S.session && (doneCount() > 0 || Object.values(S.session.sets || {}).some(n => n > 0));
 function startWorkout(w) {
+  if (S.session && S.session.w !== w && hasProgress()) {
+    return confirmBox({ title: `Trocar pro Treino ${w}?`, text: `O Treino ${S.session.w} já tem coisa marcada. Se trocar, o que você marcou nele é descartado.`,
+      ok: `Fazer o ${w}`, onOk: () => { S.session = null; startWorkout(w); } });
+  }
   if (!S.session || S.session.w !== w) { S.session = { w, started: Date.now(), sets: {}, done: {} }; save(); }
   go("workout");
+}
+
+/* ---------- prévia (só ver) ---------- */
+let peekW = "A";
+function peekHTML() {
+  const w = peekW, ns = setsOf(w), lw = lastOf(w);
+  return `
+    <header class="glasshead">
+      <div class="headrow"><button class="back" id="peekBack">${ICON.back}Início</button></div>
+      <h1>Treino ${w}${w === "D" ? ` <span class="coringa">coringa</span>` : ""}</h1>
+      <div class="eyebrow" style="margin-top:4px">${S.plans[w].length} exercícios · ~${estMin(w)} min · ${lw ? "último " + ago(lw.date) : "nunca feito"}</div>
+    </header>
+    ${w === "D" ? `<div class="dnote">Volta leve: 2 séries, carga uns 25% menor e sem pressa.</div>` : ""}
+    <div class="peeklist">${S.plans[w].map((id, i) => { const e = EX[id]; return `
+      <button class="peekrow" data-detail="${id}">
+        <span class="ord">${i + 1}</span>
+        <span class="thumb"><img src="${imgSrc(e)}" alt="" loading="lazy"></span>
+        <span style="min-width:0"><span class="name">${esc(e.n)}</span><span class="m"><b>${esc(e.m)}</b> · ${ns} × ${esc(e.reps)}</span></span>
+        <span class="pw tabnums">${e.step === 0 ? "corpo" : `${W0(id, w)} ${e.unit}`}</span>
+      </button>`; }).join("")}</div>
+    <button class="textlink" id="peekStart">Fazer o Treino ${w} agora</button>`;
+}
+function bindPeek() {
+  $("#peekBack").onclick = () => go("home");
+  viewEl.querySelectorAll("[data-detail]").forEach(b => b.onclick = () => openDetail(b.dataset.detail));
+  $("#peekStart").onclick = () => startWorkout(peekW);
 }
 
 /* ---------- treino ---------- */
@@ -702,18 +801,20 @@ function workoutHTML() {
           <button class="iconbtn press" id="editBtn" aria-label="Editar treino">${ICON.pencil}</button>
         </div>
       </div>
-      <h1>Treino ${w}</h1>
+      <h1>Treino ${w}${w === "D" ? ` <span class="coringa">coringa</span>` : ""}</h1>
       <div class="bar"><i id="barFill"></i></div>
     </header>
+    ${w === "D" ? `<div class="dnote">Volta leve: 2 séries, carga uns 25% menor e sem pressa. A carga do D fica separada e não mexe na dos outros treinos.</div>` : ""}
     <div class="exlist">${S.plans[w].map(cardHTML).join("")}</div>
     <div id="finishBox"></div>`;
 }
 const RING_C = 2 * Math.PI * 29;
-function cardHTML(id) {
-  const e = EX[id], n = S.session.sets[id] || 0, done = !!S.session.done[id], last = S.last[id];
-  const noWeight = e.step === 0;
+function cardHTML(id, i) {
+  const e = EX[id], n = S.session.sets[id] || 0, done = !!S.session.done[id];
+  const noWeight = e.step === 0, ns = setsOf(S.session.w);
   return `
   <article class="ex ${done ? "done" : ""}" data-id="${id}">
+    <span class="ord" aria-label="Ordem ${i + 1}">${i + 1}</span>
     <div class="row">
       <button class="thumb" data-detail="${id}" aria-label="Ver como faz ${esc(e.n)}">
         <img src="${imgSrc(e)}" alt="" loading="lazy">
@@ -721,7 +822,7 @@ function cardHTML(id) {
       </button>
       <div style="min-width:0">
         <div class="name">${esc(e.n)}</div>
-        <div class="meta"><span class="muscle">${esc(e.m)}</span><span>${SETS} × ${esc(e.reps)}</span></div>
+        <div class="meta"><span class="muscle">${esc(e.m)}</span><span>${ns} × ${esc(e.reps)}</span></div>
       </div>
     </div>
     <div class="ctrl">
@@ -732,7 +833,7 @@ function cardHTML(id) {
           <div class="val"><b class="tabnums">${W0(id)} ${e.unit}</b></div>
           <button data-w="1" aria-label="Mais">+</button>
         </div>`}
-        <div class="setline"><span class="lbl">Séries</span><div class="pips">${[0, 1, 2].map(i => `<button class="pip ${i < n ? "on" : ""}" data-pip="${i}" aria-label="Série ${i + 1}">${i + 1}</button>`).join("")}</div></div>
+        <div class="setline"><span class="lbl">Séries</span><div class="pips">${Array.from({ length: ns }, (_, k) => k).map(i => `<button class="pip ${i < n ? "on" : ""}" data-pip="${i}" aria-label="Série ${i + 1}">${i + 1}</button>`).join("")}</div></div>
       </div>
       <div class="ctrl-right">
         <button class="hold" aria-label="Segure para marcar o exercício como feito">
@@ -749,7 +850,7 @@ function patchProgress() {
   $("#barFill").style.width = (list.length ? d / list.length * 100 : 0) + "%";
   const all = list.length && d >= list.length;
   $("#finishBox").innerHTML = all ? `
-    <div class="finish"><h3>Treino ${S.session.w} completo</h3><p>Fechando, o próximo da fila vira o ${ORDER[(ORDER.indexOf(S.session.w) + 1) % 3]}.</p>
+    <div class="finish"><h3>Treino ${S.session.w} completo</h3><p>${S.session.w === "D" ? `O D não mexe na fila: o próximo continua sendo o ${nextWorkout()}.` : `Fechando, o próximo da fila vira o ${ORDER[(ORDER.indexOf(S.session.w) + 1) % 3]}.`}</p>
     <button class="cta" id="finishBtn">Concluir treino</button></div>` : "";
   const fb = $("#finishBtn"); if (fb) fb.onclick = finishWorkout;
 }
@@ -766,8 +867,9 @@ function bindCard(card) {
   const id = card.dataset.id, e = EX[id];
   card.querySelector("[data-detail]").onclick = () => openDetail(id);
   card.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
-    S.weights[id] = Math.max(0, W0(id) + e.step * +b.dataset.w); save();
-    card.querySelector(".val b").textContent = `${S.weights[id]} ${e.unit}`;
+    const k = wKey(id, S.session.w);
+    S.weights[k] = Math.max(0, W0(id) + e.step * +b.dataset.w); save();
+    card.querySelector(".val b").textContent = `${S.weights[k]} ${e.unit}`;
   });
   card.querySelectorAll("[data-pip]").forEach(p => p.onclick = () => {
     const i = +p.dataset.pip, n = S.session.sets[id] || 0;
@@ -780,7 +882,10 @@ function bindCard(card) {
 function toggleDone(card) {
   const id = card.dataset.id, now = !S.session.done[id];
   S.session.done[id] = now;
-  if (now && EX[id].step) S.last[id] = W0(id);
+  if (now && EX[id].step) S.last[wKey(id, S.session.w)] = W0(id);
+  // ok no exercício preenche todas as séries; desfazer zera
+  S.session.sets[id] = now ? setsOf(S.session.w) : 0;
+  card.querySelectorAll(".pip").forEach((q, k) => q.classList.toggle("on", k < S.session.sets[id]));
   save();
   card.classList.toggle("done", now);
   card.querySelector(".holdhint").textContent = now ? "feito" : "segure";
@@ -837,7 +942,7 @@ function editHTML() {
       ${list.map((id, i) => { const e = EX[id]; return `
         <div class="edrow" data-id="${id}">
           <button class="thumb" data-detail="${id}" aria-label="Ver ${esc(e.n)}"><img src="${imgSrc(e)}" alt=""></button>
-          <div style="min-width:0"><div class="name">${esc(e.n)}</div><div class="m"><b>${GROUPS[e.g]}</b> · ${SETS} × ${esc(e.reps)}</div></div>
+          <div style="min-width:0"><div class="name">${esc(e.n)}</div><div class="m"><b>${GROUPS[e.g]}</b> · ${setsOf(editW)} × ${esc(e.reps)}</div></div>
           <div class="edbtns">
             <button data-mv="-1" aria-label="Subir" ${i === 0 ? "disabled" : ""}>${ICON.up}</button>
             <button data-mv="1" aria-label="Descer" ${i === list.length - 1 ? "disabled" : ""}>${ICON.down}</button>
@@ -975,7 +1080,7 @@ function openDetail(id) {
   openSheet(`
     <div class="photo"><img src="${imgSrc(e, 0)}" alt="${esc(e.n)}, posição inicial"><img src="${imgSrc(e, 1)}" alt="${esc(e.n)}, posição final" style="opacity:0"><span class="step">Início</span></div>
     <h3>${esc(e.n)}</h3>
-    <div class="sub">${esc(e.m)} · ${esc(e.eq)} · ${SETS} × ${esc(e.reps)}</div>
+    <div class="sub">${esc(e.m)} · ${esc(e.eq)} · ${setsOf(view === "peek" ? peekW : S.session && S.session.w)} × ${esc(e.reps)}</div>
     <ol class="steps">${e.tips.map(t => `<li><span>${esc(t)}</span></li>`).join("")}</ol>
     ${e.knee ? `<div class="tipbox"><b>Joelho:</b> ${esc(e.knee)}</div>` : ""}
     ${e.step ? `<div class="tipbox"><b>Quando subir o peso:</b> se nas 3 séries você fez todas as repetições com folga, sobe um degrau na próxima vez. Se a última série não fechou, mantém.</div>` : ""}
