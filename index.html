@@ -27,6 +27,7 @@
   --neon-dim: rgba(61, 255, 116, .13);
   --glass: rgba(8, 11, 9, .62);
   --danger: #ff6b6b;
+  --orange: #ff9f3d;
   --top: 62px;            /* espaço da barra de status */
   --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Inter", system-ui, sans-serif;
@@ -109,6 +110,9 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .tile .tmeta b { color: var(--text); font-size: 14px; font-weight: 600; }
 .tile.next { border-color: rgba(61,255,116,.5); }
 .tile.next .tl { color: var(--neon); }
+.tile.focus .tl { display: flex; align-items: center; justify-content: space-between; font-size: 44px; }
+.tile.focus .tl i { display: grid; color: var(--neon); }
+.secnote { margin: -8px 0 12px; font-size: 13px; color: var(--muted); }
 .tile .badge { position: absolute; top: 14px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--neon); }
 
 /* semana */
@@ -123,6 +127,9 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .day { display: grid; justify-items: center; gap: 8px; font-size: 11px; color: var(--muted); font-weight: 500; }
 .day .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; font-size: 13px; color: transparent; }
 .day.on .dot { background: var(--neon); color: var(--neon-ink); }
+.day .dot, .cd .c, .calrow .lt { position: relative; }
+/* encerrado antes: mini bolinha laranja no canto */
+.day.part .dot::after, .cd.part .c::after, .calrow.part .lt::after { content: ""; position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--orange); border: 2.5px solid var(--surface); }
 .day.today { color: var(--text); }
 .day.today .dot { outline: 1.5px solid rgba(255,255,255,.35); outline-offset: 2px; }
 .weeknote { font-size: 13px; color: var(--muted); margin-top: 10px; padding: 0 4px; line-height: 1.45; }
@@ -136,7 +143,7 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .cd.on .c { background: var(--neon); color: var(--neon-ink); font-weight: 700; }
 .cd.today .c { outline: 1.5px solid rgba(255,255,255,.4); outline-offset: 1px; }
 .cd.future .c { color: rgba(213,221,217,.35); }
-.calsum { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.calsum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
 .calsum .cs { padding: 11px 9px; font-size: 10.5px; }
 /* ordem do exercício e prévia */
 .ex .ord, .peekrow .ord { position: absolute; top: 9px; right: 10px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; display: grid; place-items: center;
@@ -150,7 +157,7 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .peekrow .m { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .peekrow .m b { color: var(--neon); font-weight: 500; }
 .peekrow .pw { font-size: 13px; color: #cfd8d3; font-weight: 600; align-self: end; }
-.coringa { font-size: 13px; font-weight: 600; vertical-align: middle; padding: 3px 9px; border-radius: 99px; background: var(--neon-dim); color: var(--neon); letter-spacing: 0; }
+.coringa { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-ui); font-size: 13px; font-weight: 600; vertical-align: middle; padding: 3px 9px; border-radius: 99px; background: var(--neon-dim); color: var(--neon); letter-spacing: 0; }
 .dnote { margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: 13.5px; color: #cfd8d3; line-height: 1.45; }
 .dcard { width: 100%; margin-top: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-align: left; padding: 14px 16px; border-radius: 22px;
   background: var(--surface); border: 1px dashed rgba(255,255,255,.14); color: var(--muted); transition: transform .42s var(--spring); }
@@ -164,6 +171,8 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .callist { display: grid; gap: 8px; }
 .calrow { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
 .calrow .lt { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--neon); color: var(--neon-ink); font-weight: 800; }
+.calrow small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+.calrow small.pt { color: var(--orange); }
 .calrow .d { font-size: 13px; color: var(--muted); font-weight: 500; }
 .empty { color: var(--muted); font-size: 14px; }
 
@@ -186,7 +195,7 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .ex.done .name { color: var(--neon); }
 .ex .ctrl { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 12px; }
 .weight { display: flex; align-items: center; height: 44px; border-radius: 14px; background: var(--surface-2); padding: 0 4px; justify-content: space-between; }
-.weight button { width: 36px; height: 36px; border-radius: 10px; font-size: 22px; font-weight: 500; color: #cfd8d3; display: grid; place-items: center; transition: transform .42s var(--spring); }
+.weight button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; width: 36px; height: 36px; border-radius: 10px; font-size: 22px; font-weight: 500; color: #cfd8d3; display: grid; place-items: center; transition: transform .42s var(--spring); }
 .weight button:active { transform: scale(.85); transition-duration: .07s; background: rgba(255,255,255,.06); }
 .weight .val { text-align: center; line-height: 1.05; }
 .weight .val b { font-size: 17px; font-weight: 700; }
@@ -211,6 +220,9 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .holdhint { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; }
 .ctrl-right { display: grid; justify-items: center; }
 
+.endearly { display: block; width: 100%; height: 52px; margin-top: 16px; border-radius: 18px; background: rgba(255,159,61,.1); color: var(--orange); font-weight: 600; font-size: 16px; transition: transform .42s var(--spring); }
+.endearly:active { transform: scale(.97); transition-duration: .07s; }
+.endearly[hidden] { display: none; }
 .finish { margin-top: 16px; padding: 20px; border-radius: 24px; text-align: center; background: var(--surface); border: 1px dashed rgba(61,255,116,.4); }
 .finish h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 4px; }
 .finish p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
@@ -270,7 +282,9 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .bigring .track { stroke: rgba(255,255,255,.08); }
 .bigring .fill { stroke: var(--neon); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
 .bigring .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 104px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.overlay.end .num { color: var(--neon); }
+.flash { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; background: var(--neon); color: var(--neon-ink); pointer-events: none; }
+.flash[hidden] { display: none !important; }
+.flash b { font-family: var(--font-display); font-size: 104px; font-weight: 800; letter-spacing: -.05em; margin-bottom: 8%; }
 .tctl { display: flex; gap: 14px; }
 .round { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.08); font-weight: 600; font-size: 16px; transition: transform .42s var(--spring); }
 .round:active { transform: scale(.88); transition-duration: .07s; }
@@ -283,6 +297,9 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; border-radius: 30px 30px 0 0; background: #121614; border-top: 1px solid var(--line); padding: 10px 20px 40px;
   transform: translateY(100%); transition: transform .56s var(--spring-soft); scrollbar-width: none; }
 .sheetwrap.open .sheet { transform: none; }
+.sheet { overscroll-behavior: contain; }
+.sheet img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+.grab::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 34px; }   /* área maior pra pegar com o dedo */
 .grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); margin: 0 auto 14px; }
 .photo { position: relative; aspect-ratio: 3 / 2; max-width: 100%; border-radius: 20px; overflow: hidden; background: #222; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
@@ -315,6 +332,7 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 .danger { margin-top: 24px; width: 100%; height: 48px; border-radius: 14px; background: rgba(255,93,93,.1); color: #ff7a7a; font-weight: 600; }
 
 .toast { position: absolute; left: 50%; top: 60px; translate: -50% 0; z-index: 70; padding: 10px 16px; border-radius: 99px; background: var(--neon); color: var(--neon-ink); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.toast button { margin: -10px -16px -10px 12px; padding: 10px 16px 10px 12px; font-weight: 700; border-left: 1px solid rgba(4,20,10,.22); }
 
 /* ---------- notas ao lado (só no computador) ---------- */
 .notes { width: min(460px, 100%); color: #c8d1cc; font-size: 15px; line-height: 1.55; padding-top: 12px; min-width: 0; }
@@ -412,6 +430,7 @@ h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter
 
     <div id="sheetHost"></div>
     <div id="dialogHost"></div>
+    <div class="flash" id="flash" hidden><b>Bora!</b></div>
   </div>
 </div>
 
@@ -435,99 +454,99 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GROUPS = { pernas: "Pernas", peito: "Peito", costas: "Costas", ombros: "Ombros", bracos: "Braços", abdomen: "Abdômen" };
 const EX = {
   /* pernas */
-  legpress: { g: "pernas", n: "Leg press", m: "Quadríceps e glúteo", img: "Leg_Press", reps: "10–12", step: 10, unit: "kg", eq: "Máquina",
+  legpress: { g: "pernas", n: "Leg press", m: "Quadríceps e glúteo", img: "Leg_Press", reps: "10–12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Pés na largura dos ombros, no meio da plataforma.", "Desça devagar, em uns 3 segundos.", "Empurre sem travar os joelhos no topo."],
     knee: "Pare antes do joelho passar de 90°. Joelhos apontando na direção dos pés." },
-  flexora: { g: "pernas", n: "Cadeira flexora", m: "Posterior da coxa", img: "Seated_Leg_Curl", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+  flexora: { g: "pernas", n: "Cadeira flexora", m: "Posterior da coxa", img: "Seated_Leg_Curl", reps: "12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Ajuste o encosto pra que o joelho fique alinhado com o eixo da máquina.", "Puxe o rolo pra baixo e pra trás, flexionando o joelho.", "Volte devagar, sem deixar o peso bater."],
     knee: "Trás da coxa forte protege o joelho. Movimento lento, sem tranco no fim." },
-  goblet: { g: "pernas", n: "Agachamento goblet no banco", m: "Quadríceps e glúteo", img: "Goblet_Squat", reps: "10", step: 2, unit: "kg", eq: "1 halter + banco atrás",
+  goblet: { g: "pernas", n: "Agachamento goblet no banco", m: "Quadríceps e glúteo", img: "Goblet_Squat", reps: "10", step: 1, unit: "kg", eq: "1 halter + banco atrás",
     tips: ["Segure um halter em pé, colado ao peito.", "Agache até encostar de leve num banco atrás de você.", "Suba empurrando o chão com o pé inteiro."],
     knee: "O banco limita a profundidade e deixa o movimento previsível. Desça em 3 s." },
-  extensora: { g: "pernas", n: "Cadeira extensora", m: "Quadríceps", img: "Leg_Extensions", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+  extensora: { g: "pernas", n: "Cadeira extensora", m: "Quadríceps", img: "Leg_Extensions", reps: "12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Encosto ajustado pro joelho ficar na linha do eixo da máquina.", "Estique as pernas em 2 s e segure 1 s em cima.", "Desça em 3 s."],
     knee: "Comece bem leve. Se incomodar, faça só a metade de cima do movimento." },
-  stiff: { g: "pernas", n: "Stiff com halteres", m: "Posterior e glúteo", img: "Stiff-Legged_Dumbbell_Deadlift", reps: "10", step: 2, unit: "kg", eq: "Halteres",
+  stiff: { g: "pernas", n: "Stiff com halteres", m: "Posterior e glúteo", img: "Stiff-Legged_Dumbbell_Deadlift", reps: "10", step: 1, unit: "kg", eq: "Halteres",
     tips: ["Halteres na frente das coxas, joelhos levemente dobrados.", "Leve o quadril pra trás, descendo os halteres rente às pernas.", "Costas sempre retas. Deve puxar atrás da coxa."],
     knee: "O joelho fica parado; quem mexe é o quadril. Quase sem carga no joelho." },
-  abdutora: { g: "pernas", n: "Cadeira abdutora", m: "Glúteo médio", img: "Thigh_Abductor", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+  abdutora: { g: "pernas", n: "Cadeira abdutora", m: "Glúteo médio", img: "Thigh_Abductor", reps: "15", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Sente com as costas apoiadas e as pernas fechadas.", "Abra as pernas empurrando as almofadas pra fora.", "Feche devagar."],
     knee: "Fortalece a lateral do quadril, que impede o joelho de \"entrar\" ao agachar ou descer escada." },
-  adutora: { g: "pernas", n: "Cadeira adutora", m: "Parte interna da coxa", img: "Thigh_Adductor", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+  adutora: { g: "pernas", n: "Cadeira adutora", m: "Parte interna da coxa", img: "Thigh_Adductor", reps: "15", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Comece com as pernas abertas numa abertura confortável.", "Feche as pernas apertando as almofadas.", "Abra devagar."],
     knee: "Sem impacto. Ajuda a estabilizar o joelho junto com a abdutora." },
   ponte: { g: "pernas", n: "Ponte de glúteo", m: "Glúteo", img: "Butt_Lift_Bridge", reps: "12", step: 0, unit: "kg", eq: "Colchonete", w0: 0,
     tips: ["Deitado, joelhos dobrados e pés no chão.", "Suba o quadril apertando o glúteo até o corpo ficar reto.", "Segure 1 s em cima e desça devagar."],
     knee: "Zero carga no joelho. Ótimo pra aquecer antes das pernas." },
-  stepup: { g: "pernas", n: "Subida no banco", m: "Quadríceps e glúteo", img: "Dumbbell_Step_Ups", reps: "8 cada perna", step: 2, unit: "kg", eq: "Banco baixo + halteres",
+  stepup: { g: "pernas", n: "Subida no banco", m: "Quadríceps e glúteo", img: "Dumbbell_Step_Ups", reps: "8 cada perna", step: 1, unit: "kg", eq: "Banco baixo + halteres",
     tips: ["Pé inteiro em cima de um banco baixo.", "Suba empurrando com o calcanhar, sem pular com a perna de trás.", "Desça devagar e troque de perna no fim."],
     knee: "Use um banco baixo (30 cm) e comece sem peso. Joelho alinhado com o pé." },
-  afundo: { g: "pernas", n: "Afundo pra trás", m: "Quadríceps e glúteo", img: "Dumbbell_Rear_Lunge", reps: "8 cada perna", step: 2, unit: "kg", eq: "Halteres",
+  afundo: { g: "pernas", n: "Afundo pra trás", m: "Quadríceps e glúteo", img: "Dumbbell_Rear_Lunge", reps: "8 cada perna", step: 1, unit: "kg", eq: "Halteres",
     tips: ["Em pé, um halter em cada mão.", "Dê um passo pra trás e desça até o joelho de trás quase tocar o chão.", "Volte empurrando com a perna da frente."],
     knee: "Passo pra trás é mais gentil com o joelho do que pra frente. Teste sem peso antes." },
-  flexdeitado: { g: "pernas", n: "Mesa flexora", m: "Posterior da coxa", img: "Lying_Leg_Curls", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+  flexdeitado: { g: "pernas", n: "Mesa flexora", m: "Posterior da coxa", img: "Lying_Leg_Curls", reps: "12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Deitado de barriga pra baixo, rolo acima do calcanhar.", "Puxe o rolo em direção ao glúteo.", "Desça devagar, sem tirar o quadril do banco."],
     knee: "Alternativa à cadeira flexora. Movimento lento." },
-  pantempe: { g: "pernas", n: "Panturrilha em pé", m: "Panturrilha", img: "Standing_Calf_Raises", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+  pantempe: { g: "pernas", n: "Panturrilha em pé", m: "Panturrilha", img: "Standing_Calf_Raises", reps: "15", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Ombros embaixo das almofadas, ponta dos pés na plataforma.", "Suba na ponta dos pés o máximo que der.", "Desça até alongar a panturrilha."], knee: "" },
-  pantsent: { g: "pernas", n: "Panturrilha sentado", m: "Panturrilha", img: "Seated_Calf_Raise", reps: "15", step: 5, unit: "kg", eq: "Máquina",
+  pantsent: { g: "pernas", n: "Panturrilha sentado", m: "Panturrilha", img: "Seated_Calf_Raise", reps: "15", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Sentado, almofada em cima dos joelhos.", "Suba os calcanhares o máximo que der.", "Desça devagar."], knee: "" },
   /* peito */
-  supinoh: { g: "peito", n: "Supino reto com halteres", m: "Peito", img: "Dumbbell_Bench_Press", reps: "8–12", step: 2, unit: "kg", eq: "Halteres + banco reto",
+  supinoh: { g: "peito", n: "Supino reto com halteres", m: "Peito", img: "Dumbbell_Bench_Press", reps: "8–12", step: 1, unit: "kg", eq: "Halteres + banco reto",
     tips: ["Deite no banco com um halter em cada mão, na linha do peito.", "Empurre pra cima até quase esticar os braços.", "Desça devagar, cotovelos a uns 45° do corpo."] },
-  supinom: { g: "peito", n: "Supino na máquina", m: "Peito", img: "Leverage_Chest_Press", reps: "10–12", step: 5, unit: "kg", eq: "Máquina",
+  supinom: { g: "peito", n: "Supino na máquina", m: "Peito", img: "Leverage_Chest_Press", reps: "10–12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Ajuste o banco pra pegada ficar no meio do peito.", "Empurre até quase esticar os braços.", "Volte devagar até sentir alongar o peito."] },
-  inclinado: { g: "peito", n: "Supino inclinado com halteres", m: "Peito", img: "Incline_Dumbbell_Press", reps: "10", step: 2, unit: "kg", eq: "Halteres + banco inclinado",
+  inclinado: { g: "peito", n: "Supino inclinado com halteres", m: "Peito", img: "Incline_Dumbbell_Press", reps: "10", step: 1, unit: "kg", eq: "Halteres + banco inclinado",
     tips: ["Banco inclinado uns 30°.", "Empurre os halteres em direção ao teto.", "Desça até a altura do peito."] },
-  voador: { g: "peito", n: "Voador (peck deck)", m: "Peito", img: "Butterfly", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+  voador: { g: "peito", n: "Voador (peck deck)", m: "Peito", img: "Butterfly", reps: "12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Costas apoiadas, braços abertos na altura do peito.", "Feche os braços na frente do corpo.", "Abra devagar até sentir alongar."] },
   /* costas */
-  puxada: { g: "costas", n: "Puxada frontal", m: "Costas", img: "Wide-Grip_Lat_Pulldown", reps: "10–12", step: 5, unit: "kg", eq: "Polia alta",
+  puxada: { g: "costas", n: "Puxada frontal", m: "Costas", img: "Wide-Grip_Lat_Pulldown", reps: "10–12", step: 1, unit: "kg", eq: "Polia alta",
     tips: ["Pegada um pouco mais aberta que os ombros.", "Puxe até o alto do peito, peito estufado.", "Volte controlando, sem deixar o peso bater."] },
-  remada: { g: "costas", n: "Remada sentada no cabo", m: "Costas", img: "Seated_Cable_Rows", reps: "10–12", step: 5, unit: "kg", eq: "Polia baixa + triângulo",
+  remada: { g: "costas", n: "Remada sentada no cabo", m: "Costas", img: "Seated_Cable_Rows", reps: "10–12", step: 1, unit: "kg", eq: "Polia baixa + triângulo",
     tips: ["Pés apoiados, joelhos levemente dobrados.", "Puxe até a barriga, juntando as escápulas.", "Não balance o tronco pra trás."] },
-  unilateral: { g: "costas", n: "Remada unilateral", m: "Costas", img: "One-Arm_Dumbbell_Row", reps: "10 cada lado", step: 2, unit: "kg", eq: "1 halter + banco",
+  unilateral: { g: "costas", n: "Remada unilateral", m: "Costas", img: "One-Arm_Dumbbell_Row", reps: "10 cada lado", step: 1, unit: "kg", eq: "1 halter + banco",
     tips: ["Joelho e mão do mesmo lado apoiados no banco.", "Puxe o halter em direção ao quadril.", "Faça todas de um lado e depois troque."] },
-  facepull: { g: "costas", n: "Face pull", m: "Trás do ombro e postura", img: "Face_Pull", reps: "15", step: 5, unit: "kg", eq: "Polia + corda",
+  facepull: { g: "costas", n: "Face pull", m: "Trás do ombro e postura", img: "Face_Pull", reps: "15", step: 1, unit: "kg", eq: "Polia + corda",
     tips: ["Polia na altura do rosto, segurando a corda.", "Puxe em direção ao rosto, abrindo as mãos.", "Bom pra postura de quem fica sentado."] },
   /* ombros */
-  desenv: { g: "ombros", n: "Desenvolvimento com halteres", m: "Ombros", img: "Dumbbell_Shoulder_Press", reps: "10", step: 2, unit: "kg", eq: "Halteres + banco com encosto",
+  desenv: { g: "ombros", n: "Desenvolvimento com halteres", m: "Ombros", img: "Dumbbell_Shoulder_Press", reps: "10", step: 1, unit: "kg", eq: "Halteres + banco com encosto",
     tips: ["Sentado, encosto reto, halteres na altura das orelhas.", "Empurre pra cima sem bater um no outro.", "Desça até os cotovelos ficarem um pouco abaixo dos ombros."] },
-  desenvm: { g: "ombros", n: "Desenvolvimento na máquina", m: "Ombros", img: "Leverage_Shoulder_Press", reps: "10–12", step: 5, unit: "kg", eq: "Máquina",
+  desenvm: { g: "ombros", n: "Desenvolvimento na máquina", m: "Ombros", img: "Leverage_Shoulder_Press", reps: "10–12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Pegada na altura dos ombros.", "Empurre pra cima até quase esticar.", "Desça devagar."] },
   lateral: { g: "ombros", n: "Elevação lateral", m: "Ombros", img: "Side_Lateral_Raise", reps: "12–15", step: 1, unit: "kg", eq: "Halteres leves",
     tips: ["Em pé, halteres ao lado do corpo.", "Suba os braços pelos lados até a altura dos ombros.", "Use peso leve: o ombro cansa rápido."] },
-  crucinv: { g: "ombros", n: "Crucifixo inverso na máquina", m: "Trás do ombro", img: "Reverse_Machine_Flyes", reps: "12–15", step: 5, unit: "kg", eq: "Máquina (voador ao contrário)",
+  crucinv: { g: "ombros", n: "Crucifixo inverso na máquina", m: "Trás do ombro", img: "Reverse_Machine_Flyes", reps: "12–15", step: 1, unit: "kg", eq: "Máquina (voador ao contrário)",
     tips: ["De frente pro encosto, braços esticados na frente.", "Abra os braços pra trás até a linha do corpo.", "Volte devagar."] },
   /* braços */
-  rosca: { g: "bracos", n: "Rosca alternada", m: "Bíceps", img: "Dumbbell_Alternate_Bicep_Curl", reps: "10–12", step: 2, unit: "kg", eq: "Halteres",
+  rosca: { g: "bracos", n: "Rosca alternada", m: "Bíceps", img: "Dumbbell_Alternate_Bicep_Curl", reps: "10–12", step: 1, unit: "kg", eq: "Halteres",
     tips: ["Cotovelos colados no corpo.", "Suba um halter de cada vez, girando a palma pra cima.", "Desça devagar, sem balançar."] },
-  martelo: { g: "bracos", n: "Rosca martelo", m: "Bíceps", img: "Hammer_Curls", reps: "12", step: 2, unit: "kg", eq: "Halteres",
+  martelo: { g: "bracos", n: "Rosca martelo", m: "Bíceps", img: "Hammer_Curls", reps: "12", step: 1, unit: "kg", eq: "Halteres",
     tips: ["Palmas viradas uma pra outra, como quem segura um martelo.", "Suba os dois juntos ou alternando.", "Cotovelos parados ao lado do corpo."] },
-  roscam: { g: "bracos", n: "Rosca na máquina", m: "Bíceps", img: "Machine_Bicep_Curl", reps: "12", step: 5, unit: "kg", eq: "Máquina",
+  roscam: { g: "bracos", n: "Rosca na máquina", m: "Bíceps", img: "Machine_Bicep_Curl", reps: "12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Braços apoiados na almofada.", "Puxe a pegada em direção aos ombros.", "Desça devagar até quase esticar."] },
-  triceps: { g: "bracos", n: "Tríceps na polia com corda", m: "Tríceps", img: "Triceps_Pushdown_-_Rope_Attachment", reps: "12", step: 5, unit: "kg", eq: "Polia alta + corda",
+  triceps: { g: "bracos", n: "Tríceps na polia com corda", m: "Tríceps", img: "Triceps_Pushdown_-_Rope_Attachment", reps: "12", step: 1, unit: "kg", eq: "Polia alta + corda",
     tips: ["Cotovelos colados no corpo.", "Empurre a corda pra baixo, abrindo as pontas no final.", "Só o antebraço se mexe."] },
   coice: { g: "bracos", n: "Tríceps coice", m: "Tríceps", img: "Tricep_Dumbbell_Kickback", reps: "12 cada lado", step: 1, unit: "kg", eq: "1 halter + banco",
     tips: ["Apoiado no banco, cotovelo colado no corpo e dobrado.", "Estique o braço pra trás.", "Volte devagar."] },
-  paralela: { g: "bracos", n: "Paralela na máquina", m: "Tríceps e peito", img: "Dip_Machine", reps: "10–12", step: 5, unit: "kg", eq: "Máquina",
+  paralela: { g: "bracos", n: "Paralela na máquina", m: "Tríceps e peito", img: "Dip_Machine", reps: "10–12", step: 1, unit: "kg", eq: "Máquina",
     tips: ["Sentado, mãos nas pegadas ao lado do corpo.", "Empurre pra baixo até esticar os braços.", "Suba devagar."] },
   /* abdômen */
-  prancha: { g: "abdomen", n: "Prancha", m: "Abdômen", img: "Plank", reps: "30 s", step: 10, unit: "s", eq: "Sem equipamento", imgFirst: 1,
+  prancha: { g: "abdomen", n: "Prancha", m: "Abdômen profundo (core)", img: "Plank", reps: "30 s", step: 10, unit: "s", eq: "Sem equipamento", imgFirst: 1,
     tips: ["Antebraços no chão, cotovelos embaixo dos ombros.", "Corpo reto da cabeça ao calcanhar.", "Contraia a barriga e respire normal."] },
-  declinado: { g: "abdomen", n: "Abdominal no banco declinado", m: "Abdômen", img: "Decline_Crunch", reps: "12–15", step: 0, unit: "kg", eq: "Banco declinado", w0: 0,
+  declinado: { g: "abdomen", n: "Abdominal no banco declinado", m: "Abdômen superior", img: "Decline_Crunch", reps: "12–15", step: 0, unit: "kg", eq: "Banco declinado", w0: 0,
     tips: ["Trave as pernas nos rolos e deite no banco, braços cruzados em X no peito.", "Suba enrolando o tronco, só até as escápulas saírem do banco.", "Desça devagar, sem deixar o corpo cair."],
     knee: "Prenda os pés sem forçar o joelho. Se o apoio incomodar, escolha um degrau de inclinação mais baixo." },
-  pranchalat: { g: "abdomen", n: "Prancha lateral", m: "Lateral do abdômen", img: "Side_Bridge", reps: "20 s cada lado", step: 5, unit: "s", eq: "Colchonete", imgFirst: 1,
+  pranchalat: { g: "abdomen", n: "Prancha lateral", m: "Abdômen lateral (oblíquos)", img: "Side_Bridge", reps: "20 s cada lado", step: 5, unit: "s", w0: 20, eq: "Colchonete", imgFirst: 1,
     tips: ["Deitado de lado, apoiado no antebraço.", "Suba o quadril até o corpo ficar reto.", "Segure e troque de lado."] },
-  deadbug: { g: "abdomen", n: "Dead bug", m: "Abdômen", img: "Dead_Bug", reps: "10 cada lado", step: 0, unit: "kg", eq: "Colchonete", w0: 0,
+  deadbug: { g: "abdomen", n: "Dead bug", m: "Abdômen profundo (core)", img: "Dead_Bug", reps: "10 cada lado", step: 0, unit: "kg", eq: "Colchonete", w0: 0,
     tips: ["Deitado, braços pro alto e joelhos a 90° no ar.", "Estique um braço e a perna oposta, devagar.", "Lombar sempre colada no chão."] },
-  abdpolia: { g: "abdomen", n: "Abdominal na polia", m: "Abdômen", img: "Cable_Crunch", reps: "15", step: 5, unit: "kg", eq: "Polia alta + corda", imgOk: false,
-    tips: ["Ajoelhado, corda atrás da cabeça.", "Enrole o tronco pra baixo, levando os cotovelos aos joelhos.", "Volte devagar."] },
-  pallof: { g: "abdomen", n: "Pallof press", m: "Abdômen (anti-rotação)", img: "Pallof_Press", reps: "10 cada lado", step: 5, unit: "kg", eq: "Polia",
+  infra: { g: "abdomen", n: "Abdominal infra no colchonete", m: "Abdômen inferior", img: "Reverse_Crunch", reps: "12", step: 0, unit: "kg", eq: "Colchonete", w0: 0,
+    tips: ["Deitado, joelhos dobrados a 90° no ar e mãos no chão.", "Puxe os joelhos em direção ao peito até o quadril sair do chão.", "Desça devagar, sem deixar os pés caírem nem usar embalo."],
+    knee: "Joelho sempre dobrado e sem carga. Se incomodar, segure a dobra num ângulo mais aberto." },
+  pallof: { g: "abdomen", n: "Pallof press", m: "Abdômen lateral (oblíquos)", img: "Pallof_Press", reps: "10 cada lado", step: 1, unit: "kg", eq: "Polia",
     tips: ["De lado pra polia, pegada no peito.", "Empurre os braços pra frente sem deixar o tronco girar.", "Volte e repita; depois troque de lado."] },
 };
-delete EX.abdpolia; // sem foto baixada ainda
 
 /* Ordem: o exercício grande de perna primeiro (mais energia e controle pro joelho), depois empurrar e puxar do tronco,
    a segunda perna (mais leve, isolada), braço/ombro pequeno e o abdômen por último (ele segura a postura nos outros). */
@@ -535,16 +554,29 @@ const DEFAULT_PLANS = {
   A: ["legpress", "supinoh", "puxada", "flexora", "desenv", "declinado"],
   B: ["goblet", "supinom", "remada", "extensora", "lateral", "rosca", "declinado"],
   C: ["stiff", "inclinado", "unilateral", "abdutora", "triceps", "martelo"],
-  D: ["legpress", "supinom", "puxada", "abdutora", "remada"],
+  // focados: cada um cansa uma parte diferente, então dá pra fazer D, E e F em dias seguidos
+  D: ["supinoh", "puxada", "desenvm", "remada", "triceps", "rosca"],
+  E: ["legpress", "flexora", "extensora", "abdutora", "ponte", "pantsent"],
+  F: ["pallof", "declinado", "infra", "pranchalat", "deadbug"],
+  X: ["legpress", "supinom", "puxada", "abdutora", "remada", "flexora", "declinado"],
 };
-const PLAN_VER = 2;
-// D é o coringa: fora do rodízio, 2 séries e carga mais leve, guardada à parte pra não baixar a carga dos outros treinos
-const setsOf = w => w === "D" ? 2 : 3;
-const ALL = ["A", "B", "C", "D"];
-const ORDER = ["A", "B", "C"];
+const PLAN_VER = 3;
+// X é o coringa: fora do rodízio, 2 séries e carga mais leve, guardada à parte pra não baixar a carga dos outros treinos
+const setsOf = w => w === "X" ? 2 : 3;
+const ORDER = ["A", "B", "C"];        // o rodízio
+const FOCUS = ["D", "E", "F"];        // focados, fora do rodízio
+const ALL = [...ORDER, ...FOCUS, "X"];
+const WNAME = { D: "Superiores", E: "Inferiores", F: "Abdômen", X: "Coringa" };
+const WICON = {   // braço: Lucide (licença ISC); perna e tronco desenhados no mesmo traço
+  D: `<path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1"/><path d="M15 14a5 5 0 0 0-7.584 2"/><path d="M9.964 6.825C8.019 7.977 9.5 13 8 15"/>`,
+  E: `<path d="M3 5.500 13.500 4c2.600-.3 4.500 1.500 4.200 4-.2 2-.9 3.500-1 5.500 0 2 .3 3.500.5 5l2.800 1.200c1.100.6.8 2.300-.5 2.300H13.500c.2-3-1.700-5-1.500-8.500.1-1 .2-1.500.2-2.500L3 12.500"/><path d="M13.500 8.200c.8-.3 1.500-.1 2 .4"/>`,
+  F: `<rect x="5.500" y="3" width="5.500" height="4.800" rx="1.800"/><rect x="13" y="3" width="5.500" height="4.800" rx="1.800"/><rect x="5.500" y="9.600" width="5.500" height="4.800" rx="1.800"/><rect x="13" y="9.600" width="5.500" height="4.800" rx="1.800"/><path d="M5.500 18a1.800 1.800 0 0 1 1.800-1.800H11V21H9.500a4 4 0 0 1-4-3zM18.500 18a1.800 1.800 0 0 0-1.800-1.800H13V21h1.500a4 4 0 0 0 4-3z"/>`,
+};
+const wIcon = (w, s) => WICON[w] ? `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WICON[w]}</svg>` : "";
+const wTag = w => WNAME[w] ? ` <span class="coringa">${wIcon(w, 15)}${WNAME[w]}</span>` : "";
 const SETS = 3;
 const HOLD_MS = 800;
-const DEFAULT_W = { legpress: 60, flexora: 25, goblet: 10, extensora: 20, stiff: 12, abdutora: 30, supinoh: 12, puxada: 35, desenv: 10, prancha: 30, supinom: 30, remada: 35, lateral: 5, rosca: 10, inclinado: 12, unilateral: 14, triceps: 20, martelo: 10 };
+const DEFAULT_W = { legpress: 60, flexora: 25, goblet: 10, extensora: 20, stiff: 12, abdutora: 30, supinoh: 12, puxada: 35, desenv: 10, prancha: 30, supinom: 30, remada: 35, lateral: 5, rosca: 10, inclinado: 12, unilateral: 14, triceps: 20, martelo: 10, desenvm: 15, pantsent: 20, pallof: 10 };
 
 /* ---------- estado (salvo no aparelho) ---------- */
 // PROD: versão do app (sem o caderno de notas). Começa sem histórico de exemplo e guarda numa chave própria.
@@ -553,12 +585,12 @@ const KEY = PROD ? "mygym-v1" : "minimo-proto-v2";
 const DAY = 864e5;
 function demoState() {
   const now = Date.now();
-  if (PROD) return { settings: { rest: 60 }, plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)), history: [], weights: { ...DEFAULT_W }, last: {}, session: null };
-  return { settings: { rest: 60 },
+  if (PROD) return { planVer: PLAN_VER, settings: { rest: 60 }, plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)), history: [], weights: { ...DEFAULT_W }, last: {}, session: null };
+  return { planVer: PLAN_VER, settings: { rest: 60 },
     plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)),
     // ~5 semanas de exemplo, 2 a 3 treinos por semana, sempre na ordem A → B → C
     history: [[31, "A"], [29, "B"], [27, "C"], [24, "A"], [22, "B"], [17, "C"], [15, "A"], [13, "B"], [10, "C"], [8, "A"], [6, "B"], [3, "C"]]
-      .map(([d, w]) => ({ w, date: now - d * DAY })),
+      .map(([d, w]) => ({ w, date: now - d * DAY, ...(d === 13 ? { partial: true, done: 4, total: 7 } : {}) })),
     weights: { ...DEFAULT_W }, last: {}, session: null };
 }
 let S;
@@ -575,15 +607,26 @@ if ((S.planVer || 1) < 2) {
   S.plans.B = S.plans.B.map(id => id === "prancha" ? "declinado" : id);
   if (!S.plans.B.includes("declinado")) S.plans.B.push("declinado");
   for (const w of ORDER) S.plans[w] = fixOrder(w, [...new Set(S.plans[w])]);
+}
+/* v3: o coringa antigo (letra D) vira X, com histórico, cargas e treino aberto; D, E e F passam a ser os focados */
+if ((S.planVer || 1) < 3) {
+  if (S.plans.D) {
+    S.plans.X = [...S.plans.D];
+    for (const id of ["flexora", "declinado"]) if (!S.plans.X.includes(id)) S.plans.X.push(id);
+    delete S.plans.D;
+  }
+  S.history.forEach(h => { if (h.w === "D") h.w = "X"; });
+  if (S.session && S.session.w === "D") S.session.w = "X";
+  for (const box of [S.weights, S.last]) for (const k of Object.keys(box || {})) if (k.startsWith("D:")) { box["X:" + k.slice(2)] = box[k]; delete box[k]; }
   S.planVer = PLAN_VER;
 }
-if (!S.plans.D) S.plans.D = [...DEFAULT_PLANS.D];
+for (const w of ALL) if (!S.plans[w]) S.plans[w] = [...DEFAULT_PLANS[w]];
 for (const w of ALL) S.plans[w] = S.plans[w].filter(id => EX[id]);
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 save();
 
 const lastOf = w => S.history.filter(h => h.w === w).sort((a, b) => b.date - a.date)[0];
-function nextWorkout() {   // o D não mexe na fila: vale o último A/B/C feito
+function nextWorkout() {   // só A/B/C contam na fila: vale o último A/B/C feito
   const hist = S.history.filter(h => ORDER.includes(h.w));
   if (!hist.length) return "A";
   const last = hist.sort((a, b) => b.date - a.date)[0];
@@ -595,12 +638,12 @@ const estMin = w => Math.round((S.plans[w].length * setsOf(w) * (40 + S.settings
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const imgSrc = (e, k) => `img/${e.img}_${k ?? e.imgFirst ?? 0}.jpg`;
 /* carga por exercício (não por treino): o mesmo exercício em A, B ou C usa a última carga que você deixou nele.
-   No D a carga é guardada à parte e começa em ~75% da normal. */
-const wKey = (id, w) => w === "D" ? "D:" + id : id;
+   No X a carga é guardada à parte e começa em ~75% da normal. */
+const wKey = (id, w) => w === "X" ? "X:" + id : id;
 const baseW = id => S.weights[id] ?? DEFAULT_W[id] ?? EX[id].w0 ?? (EX[id].unit === "s" ? 30 : 0);
 const W0 = (id, w = S.session && S.session.w) => {
-  if (w !== "D") return baseW(id);
-  if (S.weights["D:" + id] != null) return S.weights["D:" + id];
+  if (w !== "X") return baseW(id);
+  if (S.weights["X:" + id] != null) return S.weights["X:" + id];
   const e = EX[id]; return e.step && e.unit === "kg" ? Math.max(0, Math.round(baseW(id) * .75 / e.step) * e.step) : baseW(id);
 };
 
@@ -636,9 +679,9 @@ function go(v) {
 
 /* ---------- início ---------- */
 function homeHTML() {
-  const nx = S.session ? S.session.w : nextWorkout();
+  const nx = hasProgress() ? S.session.w : nextWorkout();
   // "Em andamento"/"Continuar" só quando já tem algo marcado; treino aberto e vazio continua sendo "Começar"
-  const inProg = !!S.session && (doneCount() > 0 || Object.values(S.session.sets || {}).some(n => n > 0));
+  const inProg = hasProgress();
   const list = S.plans[nx];
   const groups = [...new Set(list.map(id => EX[id].g))];
   const legs = list.filter(id => EX[id].g === "pernas").length;
@@ -652,7 +695,7 @@ function homeHTML() {
     <section class="hero">
       <div class="letter">${nx}</div>
       <div class="tag">${inProg ? "Em andamento" : "Próximo da fila"}</div>
-      <h3>Treino ${nx}</h3>
+      <h3>Treino ${nx}${wTag(nx)}</h3>
       <p>${inProg ? `${doneCount()} de ${list.length} exercícios feitos` : `${list.length} exercícios · ~${estMin(nx)} min${l ? " · último " + ago(l.date) : ""}`}</p>
       <div class="chips">${groups.map(g => `<span class="chip ${g === "pernas" ? "leg" : ""}">${GROUPS[g]}${g === "pernas" && legs > 1 ? " ×" + legs : ""}</span>`).join("")}</div>
       <button class="cta" data-start="${nx}">${inProg ? "Continuar" : "Começar"}
@@ -670,9 +713,18 @@ function homeHTML() {
           <span class="tmeta"><b>${lw ? ago(lw.date) : "nunca"}</b><span>${S.plans[w].length} exercícios</span></span>
         </button>`; }).join("")}
     </div>
-    <button class="dcard" data-peek="D" aria-label="Ver o Treino D, coringa">
-      <span class="tl">D</span>
-      <span class="dtxt"><b>Coringa</b><span>Volta leve · ${S.plans.D.length} exercícios · ~${estMin("D")} min</span></span>
+    <h2>Focados</h2>
+    <p class="secnote">Pra dias seguidos: um dia de cada.</p>
+    <div class="tiles">
+      ${FOCUS.map(w => { const lw = lastOf(w); return `
+        <button class="tile focus" data-peek="${w}" aria-label="Ver o Treino ${w}, ${WNAME[w]}">
+          <span class="tl">${w}<i>${wIcon(w, 30)}</i></span>
+          <span class="tmeta"><b>${WNAME[w]}</b><span>${lw ? ago(lw.date) : S.plans[w].length + " exercícios"}</span></span>
+        </button>`; }).join("")}
+    </div>
+    <button class="dcard" data-peek="X" aria-label="Ver o Treino X, coringa">
+      <span class="tl">X</span>
+      <span class="dtxt"><b>Coringa</b><span>Volta leve · ${S.plans.X.length} exercícios · ~${estMin("X")} min</span></span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
     </button>`;
 }
@@ -685,7 +737,7 @@ function weekHTML() {
   const oldest = S.history.length ? Math.min(...S.history.map(h => h.date)) : Date.now();
   const cells = ["S", "T", "Q", "Q", "S", "S", "D"].map((lab, i) => {
     const d0 = monday + i * DAY; const h = S.history.find(x => x.date >= d0 && x.date < d0 + DAY);
-    return `<div class="day ${h ? "on" : ""} ${weekOff === 0 && i === dow ? "today" : ""}"><span>${lab}</span><span class="dot">${h ? h.w : ""}</span><span class="num">${new Date(d0).getDate()}</span></div>`;
+    return `<div class="day ${h ? "on" : ""} ${h && h.partial ? "part" : ""} ${weekOff === 0 && i === dow ? "today" : ""}"><span>${lab}</span><span class="dot">${h ? h.w : ""}</span><span class="num">${new Date(d0).getDate()}</span></div>`;
   }).join("");
   return `<div class="weekhead"><h2>${title}</h2><div class="weeknav">
       <button data-wk="1" aria-label="Semana anterior" ${monday <= startOfDay(oldest) ? "disabled" : ""}>${ICON.back.replace(/22/g, "18")}</button>
@@ -715,7 +767,7 @@ function calHTML() {
   cells += `<span></span>`.repeat(lead);
   for (let d = 1; d <= days; d++) {
     const d0 = new Date(y, m, d).getTime(), h = inMonth.find(x => x.date >= d0 && x.date < d0 + DAY);
-    cells += `<div class="cd ${h ? "on" : ""} ${d0 === todayStart ? "today" : ""} ${d0 > todayStart ? "future" : ""}"><span class="c">${d}</span><span class="lt">${h ? h.w : ""}</span></div>`;
+    cells += `<div class="cd ${h ? "on" : ""} ${h && h.partial ? "part" : ""} ${d0 === todayStart ? "today" : ""} ${d0 > todayStart ? "future" : ""}"><span class="c">${d}</span><span class="lt">${h ? h.w : ""}</span></div>`;
   }
   const per = ALL.map(w => `<div class="cs"><b>${inMonth.filter(h => h.w === w).length}</b><span>Treino ${w}</span></div>`).join("");
   const fmt = ts => new Date(ts).toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
@@ -733,7 +785,7 @@ function calHTML() {
     <div class="cal" id="calGrid">${cells}</div>
     <div class="calsum"><div class="cs big"><b>${inMonth.length}</b><span>${inMonth.length === 1 ? "treino" : "treinos"} no mês</span></div>${per}</div>
     <h2>Dias de treino</h2>
-    ${inMonth.length ? `<div class="callist">${inMonth.map(h => `<div class="calrow"><span class="lt">${h.w}</span><span>Treino ${h.w}</span><span class="d">${fmt(h.date)}</span></div>`).join("")}</div>`
+    ${inMonth.length ? `<div class="callist">${inMonth.map(h => `<div class="calrow ${h.partial ? "part" : ""}"><span class="lt">${h.w}</span><span>Treino ${h.w}${WNAME[h.w] ? `<small>${WNAME[h.w]}</small>` : ""}${h.partial ? `<small class="pt">Encerrado antes · ${h.done} de ${h.total}</small>` : ""}</span><span class="d">${fmt(h.date)}</span></div>`).join("")}</div>`
       : `<p class="empty">Nenhum treino neste mês.</p>`}`;
 }
 function bindCal() {
@@ -769,10 +821,10 @@ function peekHTML() {
   return `
     <header class="glasshead">
       <div class="headrow"><button class="back" id="peekBack">${ICON.back}Início</button></div>
-      <h1>Treino ${w}${w === "D" ? ` <span class="coringa">coringa</span>` : ""}</h1>
+      <h1>Treino ${w}${wTag(w)}</h1>
       <div class="eyebrow" style="margin-top:4px">${S.plans[w].length} exercícios · ~${estMin(w)} min · ${lw ? "último " + ago(lw.date) : "nunca feito"}</div>
     </header>
-    ${w === "D" ? `<div class="dnote">Volta leve: 2 séries, carga uns 25% menor e sem pressa.</div>` : ""}
+    ${w === "X" ? `<div class="dnote">Volta leve: 2 séries, carga uns 25% menor e sem pressa.</div>` : ""}
     <div class="peeklist">${S.plans[w].map((id, i) => { const e = EX[id]; return `
       <button class="peekrow" data-detail="${id}">
         <span class="ord">${i + 1}</span>
@@ -801,12 +853,13 @@ function workoutHTML() {
           <button class="iconbtn press" id="editBtn" aria-label="Editar treino">${ICON.pencil}</button>
         </div>
       </div>
-      <h1>Treino ${w}${w === "D" ? ` <span class="coringa">coringa</span>` : ""}</h1>
+      <h1>Treino ${w}${wTag(w)}</h1>
       <div class="bar"><i id="barFill"></i></div>
     </header>
-    ${w === "D" ? `<div class="dnote">Volta leve: 2 séries, carga uns 25% menor e sem pressa. A carga do D fica separada e não mexe na dos outros treinos.</div>` : ""}
+    ${w === "X" ? `<div class="dnote">Volta leve: 2 séries, carga uns 25% menor e sem pressa. A carga do X fica separada e não mexe na dos outros treinos.</div>` : ""}
     <div class="exlist">${S.plans[w].map(cardHTML).join("")}</div>
-    <div id="finishBox"></div>`;
+    <div id="finishBox"></div>
+    <button class="endearly" id="endEarly">Encerrar treino antes</button>`;
 }
 const RING_C = 2 * Math.PI * 29;
 function cardHTML(id, i) {
@@ -845,17 +898,29 @@ function cardHTML(id, i) {
     </div>
   </article>`;
 }
-function patchProgress() {
-  const list = S.plans[S.session.w], d = doneCount();
+const allDone = () => !!S.session && S.plans[S.session.w].length > 0 && doneCount() >= S.plans[S.session.w].length;
+let autoFin = 0;
+function patchProgress(auto) {
+  const list = S.plans[S.session.w], d = doneCount(), w = S.session.w, all = allDone();
   $("#barFill").style.width = (list.length ? d / list.length * 100 : 0) + "%";
-  const all = list.length && d >= list.length;
+  $("#endEarly").hidden = all;
+  clearTimeout(autoFin);
+  // último ok: mostra o check um instante e salva sozinho. O botão só aparece se você desfizer a conclusão ou reabrir o treino já completo
   $("#finishBox").innerHTML = all ? `
-    <div class="finish"><h3>Treino ${S.session.w} completo</h3><p>${S.session.w === "D" ? `O D não mexe na fila: o próximo continua sendo o ${nextWorkout()}.` : `Fechando, o próximo da fila vira o ${ORDER[(ORDER.indexOf(S.session.w) + 1) % 3]}.`}</p>
-    <button class="cta" id="finishBtn">Concluir treino</button></div>` : "";
-  const fb = $("#finishBtn"); if (fb) fb.onclick = finishWorkout;
+    <div class="finish"><h3>Treino ${w} completo</h3><p>${auto ? "Salvando no histórico…" : ORDER.includes(w) ? `Fechando, o próximo da fila vira o ${ORDER[(ORDER.indexOf(w) + 1) % 3]}.` : `O ${w} não mexe na fila: o próximo continua sendo o ${nextWorkout()}.`}</p>
+    ${auto ? "" : `<button class="cta" id="finishBtn">Concluir treino</button>`}</div>` : "";
+  if (all && auto) { const ses = S.session; autoFin = setTimeout(() => { if (S.session === ses && allDone()) finishWorkout(); }, 1100); }
+  const fb = $("#finishBtn"); if (fb) fb.onclick = () => finishWorkout();
+}
+function endEarly() {
+  const w = S.session.w, d = doneCount(), t = S.plans[w].length;
+  if (!hasProgress()) return confirmBox({ title: "Sair do treino?", text: "Você não marcou nada, então ele não entra no histórico.", ok: "Sair",
+    onOk: () => { S.session = null; save(); stopTimer(); go("home"); } });
+  confirmBox({ title: `Encerrar o Treino ${w} agora?`, text: `${d} de ${t} exercícios feitos. Ele entra no histórico com uma bolinha laranja.`, ok: "Encerrar", onOk: () => finishWorkout(true) });
 }
 function bindWorkout() {
   $("#back").onclick = () => go("home");
+  $("#endEarly").onclick = endEarly;
   $("#editBtn").onclick = () => { editW = S.session.w; go("edit"); };
   $("#resetBtn").onclick = () => confirmBox({
     title: `Reiniciar Treino ${S.session.w}?`, text: "Tudo que você marcou neste treino volta pro zero. Os pesos ficam salvos.",
@@ -866,10 +931,23 @@ function bindWorkout() {
 function bindCard(card) {
   const id = card.dataset.id, e = EX[id];
   card.querySelector("[data-detail]").onclick = () => openDetail(id);
-  card.querySelectorAll("[data-w]").forEach(b => b.onclick = () => {
-    const k = wKey(id, S.session.w);
-    S.weights[k] = Math.max(0, W0(id) + e.step * +b.dataset.w); save();
-    card.querySelector(".val b").textContent = `${S.weights[k]} ${e.unit}`;
+  card.querySelectorAll("[data-w]").forEach(b => {
+    const bump = () => {
+      const k = wKey(id, S.session.w);
+      S.weights[k] = Math.max(0, W0(id) + e.step * +b.dataset.w);
+      card.querySelector(".val b").textContent = `${S.weights[k]} ${e.unit}`;
+    };
+    // toque: 1 em 1. Segurar: corre rápido, pra não precisar de 20 toques
+    let t = 0, held = false;
+    const stop = () => { clearTimeout(t); if (held) save(); };
+    b.addEventListener("pointerdown", () => {
+      held = false; clearTimeout(t);
+      const run = () => { if (!b.isConnected || !S.session) return; held = true; bump(); t = setTimeout(run, 90); };
+      t = setTimeout(run, 420);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(n => b.addEventListener(n, stop));
+    b.addEventListener("contextmenu", ev => ev.preventDefault());
+    b.onclick = () => { if (held) { held = false; return; } bump(); save(); };
   });
   card.querySelectorAll("[data-pip]").forEach(p => p.onclick = () => {
     const i = +p.dataset.pip, n = S.session.sets[id] || 0;
@@ -894,8 +972,7 @@ function toggleDone(card) {
     btn.animate([{ transform: "scale(.86)" }, { transform: "scale(1.18)", offset: .35 }, { transform: "scale(1)" }], { duration: 560, easing: SPRING });
     if (now) card.animate([{ transform: "translateY(0)" }, { transform: "translateY(-7px)", offset: .3 }, { transform: "translateY(0)" }], { duration: 620, easing: SPRING });
   }
-  patchProgress();
-  if (doneCount() >= S.plans[S.session.w].length) setTimeout(() => $("#finishBox")?.scrollIntoView({ behavior: "smooth", block: "center" }), 400);
+  patchProgress(now);
 }
 function setupHold(btn, onDone) {
   const fill = btn.querySelector(".fill");
@@ -920,10 +997,14 @@ function setupHold(btn, onDone) {
   ["pointerup", "pointercancel", "pointerleave"].forEach(t => btn.addEventListener(t, stop));
   btn.addEventListener("contextmenu", e => e.preventDefault());
 }
-function finishWorkout() {
-  S.history.push({ w: S.session.w, date: Date.now() });
-  const w = S.session.w; S.session = null; save();
-  stopTimer(); go("home"); toast(`Treino ${w} salvo`);
+function finishWorkout(partial) {
+  clearTimeout(autoFin);
+  const ses = S.session, w = ses.w, entry = { w, date: Date.now() };
+  if (partial) Object.assign(entry, { partial: true, done: doneCount(), total: S.plans[w].length });
+  S.history.push(entry); S.session = null; save();
+  stopTimer(); weekOff = 0; go("home");
+  toast(partial ? `Treino ${w} encerrado` : `Treino ${w} salvo`, { label: "Desfazer", fn: () => {
+    S.history = S.history.filter(h => h !== entry); S.session = ses; save(); go("workout"); } });
 }
 
 /* ---------- editar treino ---------- */
@@ -951,7 +1032,7 @@ function editHTML() {
         </div>`; }).join("") || `<div class="edtip">Treino vazio. Adicione exercícios abaixo.</div>`}
     </div>
     <button class="addbtn press" id="addEx">${ICON.plus}Adicionar exercício</button>
-    <div class="edtip">${legs >= 2 ? `<b>${legs} de perna</b> neste treino. Bom pro joelho.` : `<b>Só ${legs} de perna.</b> Pra fortalecer o joelho, vale manter 2 por treino.`} ${list.length > 6 ? `Com ${list.length} exercícios o treino passa de 40 min (~${estMin(editW)} min).` : `Dá uns ${estMin(editW)} min.`}</div>
+    <div class="edtip">${FOCUS.includes(editW) ? "" : legs >= 2 ? `<b>${legs} de perna</b> neste treino. Bom pro joelho.` : `<b>Só ${legs} de perna.</b> Pra fortalecer o joelho, vale manter 2 por treino.`} ${list.length > 6 ? `Com ${list.length} exercícios o treino passa de 40 min (~${estMin(editW)} min).` : `Dá uns ${estMin(editW)} min.`}</div>
     <button class="textlink" id="edRestore">Voltar ao Treino ${editW} original</button>`;
 }
 function bindEdit() {
@@ -1007,8 +1088,7 @@ const overlay = $("#overlay");
 function startTimer(sec = S.settings.rest) {
   clearInterval(T?.iv);
   T = { end: Date.now() + sec * 1000, total: sec, iv: 0, done: false };
-  overlay.classList.remove("end"); $("#tlabel").textContent = "Descanso"; $("#tSkip").textContent = "Pular";
-  showOverlay(); tickTimer(); T.iv = setInterval(tickTimer, 250);
+  showOverlay(); tickTimer(); T.iv = setInterval(tickTimer, 100); wake(true);
 }
 function tickTimer() {
   const btnInner = $("#timerBtnInner"), mini = $("#miniFill");
@@ -1020,13 +1100,24 @@ function tickTimer() {
   btnInner.innerHTML = `<span class="n">${left}</span>`;
   mini.style.strokeDashoffset = MINI_C * (1 - frac);
   if (left === 0 && !T.done) {
-    T.done = true; overlay.classList.add("end"); $("#tlabel").textContent = "Bora, próxima série"; $("#tSkip").textContent = "Ok";
-    if (overlay.hidden) showOverlay();
-    if (!REDUCED) $("#bigNum").animate([{ transform: "scale(1)" }, { transform: "scale(1.15)", offset: .3 }, { transform: "scale(1)" }], { duration: 600, easing: SPRING });
-    setTimeout(() => { if (T && T.done) stopTimer(); }, 4000);
+    T.done = true;
+    // se o celular ficou bloqueado e o tempo já passou faz um bom tempo, só zera
+    if (Date.now() - T.end > 15000) stopTimer(); else flashGreen(T);
   }
 }
-function stopTimer() { clearInterval(T?.iv); T = null; hideOverlay(); tickTimer(); }
+/* fim do descanso: a tela inteira fica verde (dá pra ver de longe) e volta sozinha pra onde você estava */
+function flashGreen(timer) {
+  const f = $("#flash"), txt = f.firstElementChild; f.hidden = false;
+  const D = 1500, reset = () => { if (T === timer) { overlay.hidden = true; stopTimer(); } };
+  const an = REDUCED
+    ? f.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: D, fill: "forwards" })
+    : f.animate([{ clipPath: "circle(0% at 50% 46%)", opacity: 1, easing: "cubic-bezier(.3,.7,.3,1)" }, { clipPath: "circle(120% at 50% 46%)", opacity: 1, offset: .24 },
+        { clipPath: "circle(120% at 50% 46%)", opacity: 1, offset: .74, easing: "ease-in" }, { clipPath: "circle(120% at 50% 46%)", opacity: 0 }], { duration: D, fill: "forwards" });
+  if (!REDUCED) txt.animate([{ transform: "scale(.4)" }, { transform: "scale(1)" }], { duration: 700, easing: SPRING });
+  setTimeout(reset, D * .3);
+  setTimeout(() => { f.hidden = true; an.cancel(); }, D + 40);   // pelo relógio, não pela animação: o verde nunca fica preso
+}
+function stopTimer() { clearInterval(T?.iv); T = null; hideOverlay(); tickTimer(); if (view !== "workout") wake(false); }
 function showOverlay() {
   if (!overlay.hidden) return; overlay.hidden = false;
   if (!REDUCED) { overlay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
@@ -1040,12 +1131,14 @@ function hideOverlay() {
 $("#timerBtn").onclick = () => { if (T) showOverlay(); else startTimer(); };
 $("#tSkip").onclick = stopTimer;
 $("#tHide").onclick = hideOverlay;
-$("#tPlus").onclick = () => { if (!T) return; T.end += 15000; T.total += 15; T.done = false; overlay.classList.remove("end"); $("#tSkip").textContent = "Pular"; $("#tlabel").textContent = "Descanso"; tickTimer(); };
-$("#tMinus").onclick = () => { if (!T) return; T.end = Math.max(Date.now() + 1000, T.end - 15000); tickTimer(); };
+$("#tPlus").onclick = () => { if (!T || T.done) return; T.end += 15000; T.total += 15; tickTimer(); };
+$("#tMinus").onclick = () => { if (!T || T.done) return; T.end = Math.max(Date.now() + 1000, T.end - 15000); tickTimer(); };
 
 /* tela acesa durante o treino */
 let lock = null;
 async function wake(on) { try { if (on && !lock && navigator.wakeLock) lock = await navigator.wakeLock.request("screen"); else if (!on && lock) { await lock.release(); lock = null; } } catch {} }
+// o iPhone solta a trava quando você troca de app: pede de novo na volta
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { lock = null; wake(view === "workout" || !!T); if (T) tickTimer(); } });
 
 /* ---------- folhas e confirmação ---------- */
 let photoIv = 0;
@@ -1055,14 +1148,59 @@ function openSheet(html, onOpen) {
   host.innerHTML = `<div class="sheetwrap"><div class="sheet" role="dialog"><div class="grab"></div>${html}</div></div>`;
   const wrap = host.firstElementChild;
   requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add("open")));
-  wrap.onclick = e => { if (e.target === wrap) closeSheet(); };
+  bindDismiss(wrap, wrap.firstElementChild);
   onOpen && onOpen(wrap);
 }
 function closeSheet() {
   clearInterval(photoIv);
-  const wrap = $("#sheetHost .sheetwrap"); if (!wrap) return;
-  wrap.querySelector(".sheet").style.transition = "transform .22s ease-in"; wrap.classList.remove("open");
+  const wrap = $("#sheetHost .sheetwrap"); if (!wrap || wrap.dataset.closing) return;
+  wrap.dataset.closing = "1"; wrap.style.pointerEvents = "none";
+  const sheet = wrap.querySelector(".sheet");
+  sheet.style.transition = "transform .22s ease-in"; sheet.style.transform = "translateY(100%)"; wrap.style.backgroundColor = ""; wrap.classList.remove("open");
   setTimeout(() => { if ($("#sheetHost").firstElementChild === wrap) $("#sheetHost").innerHTML = ""; }, 230);
+}
+/* fecha arrastando pra baixo ou tocando fora. Usa o toque direto (e não o clique, que o iPhone descarta se o dedo mexer um pouco).
+   Se a aba tem rolagem, arrastar só fecha quando ela está no topo; pela foto ou pela alcinha fecha sempre. */
+function bindDismiss(wrap, sheet) {
+  let g = null, swallow = false;
+  const start = (x, y, target) => { swallow = false;
+    g = { x, y, dy: 0, ly: y, lt: performance.now(), v: 0, mode: sheet.contains(target) ? "?" : "out", handle: !!target.closest(".grab, .photo") }; };
+  const move = (x, y, ev) => {
+    if (!g || g.mode === "no") return;
+    if (g.mode === "out") { if (ev.cancelable) ev.preventDefault(); return; }
+    const dx = x - g.x, dy = y - g.y;
+    if (g.mode === "?") {
+      if (!dx && !dy) return;
+      if (dy <= 0 || Math.abs(dx) > dy || !(g.handle || sheet.scrollTop <= 0)) { g.mode = "no"; return; }
+      g.mode = "drag"; sheet.style.transition = "none"; wrap.style.transition = "none";
+    }
+    if (ev.cancelable) ev.preventDefault();
+    const now = performance.now(); if (now > g.lt) g.v = .6 * (y - g.ly) / (now - g.lt) + .4 * g.v;
+    g.ly = y; g.lt = now; g.dy = Math.max(0, dy);
+    sheet.style.transform = `translateY(${g.dy}px)`;
+    wrap.style.backgroundColor = `rgba(0,0,0,${(.5 * (1 - Math.min(1, g.dy / sheet.offsetHeight))).toFixed(3)})`;
+  };
+  const end = (ev, cancelled) => {
+    const s = g; g = null; if (!s) return;
+    if (s.mode === "out" && !cancelled) { if (ev.cancelable) ev.preventDefault(); return closeSheet(); }
+    if (s.mode !== "drag") return;
+    wrap.style.transition = "";
+    if (s.dy > 4) { swallow = true; if (ev.cancelable) ev.preventDefault(); }
+    const v = performance.now() - s.lt > 120 ? 0 : s.v;   // parou o dedo antes de soltar: não conta como arremesso
+    if (!cancelled && (s.dy > 80 || (s.dy > 12 && v > .35))) return closeSheet();
+    sheet.style.transition = ""; sheet.style.transform = ""; wrap.style.backgroundColor = "";
+  };
+  wrap.addEventListener("touchstart", e => { if (e.touches.length > 1) { end(e, true); return; } const t = e.touches[0]; start(t.clientX, t.clientY, e.target); }, { passive: true });
+  wrap.addEventListener("touchmove", e => { const t = e.touches[0]; move(t.clientX, t.clientY, e); }, { passive: false });
+  wrap.addEventListener("touchend", e => end(e, false), { passive: false });
+  wrap.addEventListener("touchcancel", e => end(e, true));
+  // mouse (computador)
+  wrap.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button === 0) start(e.clientX, e.clientY, e.target); });
+  wrap.addEventListener("pointermove", e => { if (e.pointerType === "mouse") move(e.clientX, e.clientY, e); });
+  wrap.addEventListener("pointerup", e => { if (e.pointerType === "mouse") end(e, false); });
+  wrap.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") end(e, true); });
+  wrap.addEventListener("dragstart", e => e.preventDefault());
+  wrap.addEventListener("click", e => { if (swallow) { swallow = false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
 function confirmBox({ title, text, ok, onOk }) {
   const host = $("#dialogHost");
@@ -1070,9 +1208,11 @@ function confirmBox({ title, text, ok, onOk }) {
     <div class="btns"><button class="ok">${esc(ok)}</button><button class="cancel">Cancelar</button></div></div></div>`;
   const wrap = host.firstElementChild, box = wrap.firstElementChild;
   if (!REDUCED) { wrap.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); box.animate([{ transform: "scale(.85)" }, { transform: "scale(1)" }], { duration: 500, easing: SPRING_SOFT }); }
-  const close = () => { wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).onfinish = () => host.innerHTML = ""; };
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; wrap.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).onfinish = () => { if (host.firstElementChild === wrap) host.innerHTML = ""; }; };
   box.querySelector(".cancel").onclick = close;
   wrap.onclick = e => { if (e.target === wrap) close(); };
+  wrap.addEventListener("touchend", e => { if (e.target === wrap) { e.preventDefault(); close(); } });
   box.querySelector(".ok").onclick = () => { close(); onOk(); };
 }
 function openDetail(id) {
@@ -1083,7 +1223,7 @@ function openDetail(id) {
     <div class="sub">${esc(e.m)} · ${esc(e.eq)} · ${setsOf(view === "peek" ? peekW : S.session && S.session.w)} × ${esc(e.reps)}</div>
     <ol class="steps">${e.tips.map(t => `<li><span>${esc(t)}</span></li>`).join("")}</ol>
     ${e.knee ? `<div class="tipbox"><b>Joelho:</b> ${esc(e.knee)}</div>` : ""}
-    ${e.step ? `<div class="tipbox"><b>Quando subir o peso:</b> se nas 3 séries você fez todas as repetições com folga, sobe um degrau na próxima vez. Se a última série não fechou, mantém.</div>` : ""}
+    ${e.step ? `<div class="tipbox"><b>Quando subir o peso:</b> se em todas as séries você fez todas as repetições com folga, sobe um pouco na próxima vez (1 a 2 kg no halter, a próxima placa na máquina). Se a última série não fechou, mantém.</div>` : ""}
     <div class="credit">Foto: Free Exercise DB (domínio público)</div>`, wrap => {
       const imgs = wrap.querySelectorAll(".photo img"), lab = wrap.querySelector(".step"); let k = 0;
       photoIv = setInterval(() => { k ^= 1; imgs[1].style.opacity = k; lab.textContent = k ? "Fim" : "Início"; }, 1300);
@@ -1098,7 +1238,7 @@ $("#tabSettings").onclick = () => openSheet(`<h3 style="margin-top:4px">Ajustes<
     wrap.querySelector("#restVal").textContent = S.settings.rest + " s"; if (!T) tickTimer();
   });
   wrap.querySelector("#wipe").onclick = () => confirmBox({ title: "Apagar tudo?", text: "Some o histórico de treinos e os pesos salvos. Os treinos editados continuam.", ok: "Apagar",
-    onOk: () => { S = { settings: S.settings, plans: S.plans, history: [], weights: {}, last: {}, session: null }; save(); closeSheet(); stopTimer(); go("home"); toast("Tudo apagado"); } });
+    onOk: () => { S = { planVer: PLAN_VER, settings: S.settings, plans: S.plans, history: [], weights: {}, last: {}, session: null }; save(); closeSheet(); stopTimer(); go("home"); toast("Tudo apagado"); } });
 });
 // calendário: abre a tela do mês; tocar de novo volta pro início
 $("#tabCal").onclick = () => { closeSheet(); if (view === "cal") go("home"); else { calOff = 0; go("cal"); } };
@@ -1140,10 +1280,14 @@ document.addEventListener("click", e => {
   setTimeout(() => { if (!b.disabled) b.click(); }, 0);
 }, true);
 
-function toast(msg) {
-  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; $("#screen").appendChild(t);
+function toast(msg, act) {
+  document.querySelectorAll(".toast").forEach(x => x.remove());
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  const bye = () => { if (t.isConnected) t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = () => t.remove(); };
+  if (act) { const b = document.createElement("button"); b.textContent = act.label; b.onclick = () => { t.remove(); act.fn(); }; t.appendChild(b); }
+  $("#screen").appendChild(t);
   t.animate([{ transform: "translateY(-30px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 500, easing: SPRING_SOFT });
-  setTimeout(() => t.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = () => t.remove(), 2000);
+  setTimeout(bye, act ? 6000 : 2000);
 }
 
 render(); tickTimer(); if (view === "workout") wake(true);
